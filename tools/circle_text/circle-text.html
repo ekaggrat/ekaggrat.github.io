@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Circle Text Sheet — Ekaggrat Singh Kalsi</title>
+<meta name="claude:search" content="A tool that lays out an A4 sheet with four circles and fits typed text inside each circle as justified lines. You set the circle diameter, the text offset from the circle edge, font and line spacing, then print the sheet. Similar to a label or sticker sheet generator for round labels.">
+<style>
+:root {
+  --bg-app: #f7f7f7;
+  --bg-sidebar: #ffffff;
+  --bg-subtle: #f4f4f4;
+  --bg-hover: #eaeaea;
+  --border-light: #e5e5e5;
+  --border-mid: #cccccc;
+  --border-strong: #111111;
+  --text-primary: #111111;
+  --text-secondary: #444444;
+  --text-muted: #777777;
+  --text-faint: #999999;
+  --accent: #111111;
+  --accent-hover: #2a2a2a;
+  --shadow-sheet: 0 12px 36px -8px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  --font-sans: "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font: 13px/1.45 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, textarea, select, input[type=number] {
+  font: inherit;
+  color: var(--text-primary);
+}
+
+button {
+  cursor: pointer;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  gap: 24px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--bg-sidebar);
+  border: 1px solid var(--border-light);
+  border-radius: 0px;
+  padding: 16px 18px;
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.btn-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--text-primary);
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: 0px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-home:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.site-wordmark {
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.site-wordmark:hover {
+  color: var(--text-primary);
+}
+
+h1 {
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 0 0 4px;
+  color: var(--text-primary);
+}
+
+p.hint {
+  color: var(--text-muted);
+  margin: 0 0 12px;
+  font-size: 12px;
+}
+
+label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin: 13px 0 5px;
+}
+
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-primary);
+  margin: 14px 0 4px;
+  cursor: pointer;
+  user-select: none;
+}
+
+input[type=checkbox] {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent);
+  margin: 0;
+  border-radius: 0px;
+  cursor: pointer;
+}
+
+textarea,
+select,
+input[type=number] {
+  color: var(--text-primary);
+  background: #ffffff;
+  border: 1px solid var(--border-mid);
+  border-radius: 0px;
+  padding: 6px 8px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+textarea:focus,
+select:focus,
+input[type=number]:focus {
+  border-color: var(--border-strong);
+}
+
+textarea {
+  width: 100%;
+  min-height: 68px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+select {
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.row input[type=range] {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: var(--border-mid);
+  border-radius: 0px;
+  outline: none;
+  cursor: pointer;
+  margin: 6px 0;
+}
+
+.row input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 0px;
+  background: var(--accent);
+  border: 1px solid #ffffff;
+  cursor: pointer;
+}
+
+.row input[type=range]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 0px;
+  background: var(--accent);
+  border: 1px solid #ffffff;
+  cursor: pointer;
+}
+
+input[type=number] {
+  width: 68px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--border-strong);
+  outline-offset: 2px;
+}
+
+.info {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.workspace {
+  background-color: #f4f4f4;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1px solid var(--border-light);
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.sheet {
+  background: #ffffff;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 210 / 297;
+  margin: 0 auto;
+  box-shadow: var(--shadow-sheet);
+}
+
+.sheet svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.btn-print {
+  margin-top: 16px;
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 0px;
+  transition: background 0.15s ease;
+}
+
+.btn-print:hover {
+  background: var(--accent-hover);
+}
+
+.print-note {
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px dashed var(--border-mid);
+  background: #fafafa;
+  border-radius: 0px;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  :root {
+    padding: 0;
+  }
+  body {
+    background: #ffffff;
+  }
+  .panel {
+    display: none !important;
+  }
+  .wrap {
+    display: block;
+    padding: 0;
+    max-width: none;
+  }
+  .workspace {
+    background: #ffffff;
+    border: none;
+    padding: 0;
+  }
+  .sheet {
+    box-shadow: none;
+    max-width: none;
+    width: 210mm;
+    height: 297mm;
+  }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="panel">
+  <nav class="nav-bar" aria-label="Site Navigation">
+   <a href="../index.html" class="btn-home" title="Back to Tools index">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+     <line x1="19" y1="12" x2="5" y2="12"></line>
+     <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Tools</span>
+   </a>
+   <a href="../../index.html" class="site-wordmark">Ekaggrat Singh Kalsi</a>
+  </nav>
+
+  <h1>Circle text sheet</h1>
+  <p class="hint">Text is sized to fill each circle and justified line by line.</p>
+  <label for="dia">Circle diameter (mm)</label>
+  <div class="row"><input type="range" id="diaR" min="20" max="148" step="1"><input type="number" id="dia" class="tabular-nums" min="20" max="148" step="1"></div>
+  <label for="off">Text offset from edge (mm)</label>
+  <div class="row"><input type="range" id="offR" min="0" max="25" step="0.5"><input type="number" id="off" class="tabular-nums" min="0" max="25" step="0.5"></div>
+  <label for="lh">Line spacing</label>
+  <div class="row"><input type="range" id="lhR" min="1" max="2" step="0.05"><input type="number" id="lh" class="tabular-nums" min="1" max="2" step="0.05"></div>
+  <label for="maxpt">Max font size (pt)</label>
+  <input type="number" id="maxpt" class="tabular-nums" min="4" max="200" step="1">
+  <label for="fam">Font</label>
+  <select id="fam">
+   <option value="Futura, 'Helvetica Neue', sans-serif">Futura / Helvetica Neue</option>
+   <option value="Georgia, serif">Georgia</option>
+   <option value="'Times New Roman', Times, serif">Times</option>
+   <option value="Arial, Helvetica, sans-serif">Arial</option>
+   <option value="Verdana, sans-serif">Verdana</option>
+   <option value="'Courier New', monospace">Courier</option>
+  </select>
+  <label class="check-label"><input type="checkbox" id="outline"> Show circle outline</label>
+  <div id="boxes"></div>
+  <button id="printBtn" type="button" class="btn-print">Print sheet</button>
+  <div class="print-note">Print at 100% scale with no margins for true A4 size.</div>
+ </div>
+ <div class="workspace">
+  <div class="sheet" id="sheet"></div>
+ </div>
+</div>
+<script>
+const S={dia:130,off:5,lh:1.2,maxpt:36,fam:"Georgia, serif",outline:true,texts:[
+"Write your first message here and it will be fitted and justified inside the circle.",
+"A longer passage wraps across many lines, each one stretched to the width of the circle at that height."]};
+try{Object.assign(S,JSON.parse(localStorage.getItem("circleSheet2")||"{}"))}catch(e){}
+const $=id=>document.getElementById(id);
+const boxes=$("boxes");
+S.texts.forEach((t,i)=>{boxes.insertAdjacentHTML("beforeend",`<label for="t${i}">Circle ${i+1} text</label><textarea id="t${i}"></textarea><div class="info tabular-nums" id="i${i}"></div>`);$("t"+i).value=t;$("t"+i).oninput=e=>{S.texts[i]=e.target.value;draw()}});
+function pair(a){const r=$(a+"R"),n=$(a);r.value=n.value=S[a];r.oninput=()=>{n.value=r.value;S[a]=+r.value;draw()};n.oninput=()=>{r.value=n.value;S[a]=+n.value;draw()}}
+pair("dia");pair("off");pair("lh");
+$("maxpt").value=S.maxpt;$("maxpt").oninput=e=>{S.maxpt=+e.target.value||36;draw()};
+$("fam").value=S.fam;$("fam").onchange=e=>{S.fam=e.target.value;draw()};
+$("outline").checked=S.outline;$("outline").onchange=e=>{S.outline=e.target.checked;draw()};
+
+const ctx=document.createElement("canvas").getContext("2d");
+const cache={};
+function w1(t){const k=S.fam+"|"+t;if(!(k in cache)){ctx.font="100px "+S.fam;cache[k]=ctx.measureText(t).width/100}return cache[k]}
+
+// Try to place words in m centred line slots at font size f (mm)
+function tryLines(words,R,f,m){
+ const lh=f*S.lh,y0=-m*lh/2,sp=w1(" ")*f,lines=[];let i=0;
+ for(let k=0;k<m;k++){
+  const top=y0+k*lh,bot=top+lh,e=Math.max(Math.abs(top),Math.abs(bot));
+  const w=e<R?2*Math.sqrt(R*R-e*e):0,line=[];let lw=0;
+  while(i<words.length){const ww=w1(words[i])*f,add=line.length?sp+ww:ww;if(lw+add<=w){line.push({t:words[i],w:ww});lw+=add;i++}else break}
+  lines.push({words:line,w,y:top+(lh+f*0.7)/2});
+ }
+ return i>=words.length?lines:null;
+}
+function layout(words,R,f){
+ const n=Math.floor(2*R/(f*S.lh));
+ for(let m=1;m<=n;m++){const L=tryLines(words,R,f,m);if(L)return L}
+ return null;
+}
+function fit(text,R){
+ const words=text.trim().split(/\s+/).filter(Boolean);
+ if(!words.length||R<=0)return{lines:[],f:0};
+ let lo=0.3,hi=Math.min(S.maxpt*0.3528,R),best=null,bf=0;
+ if(layout(words,R,hi))return{lines:layout(words,R,hi),f:hi};
+ for(let k=0;k<22;k++){const mid=(lo+hi)/2,L=layout(words,R,mid);if(L){best=L;bf=mid;lo=mid}else hi=mid}
+ return{lines:best||[],f:bf};
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function draw(){
+ try{localStorage.setItem("circleSheet2",JSON.stringify(S))}catch(e){}
+ const r=S.dia/2,R=r-S.off,cs=[[105,74.25],[105,222.75]];
+ let out=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297">`;
+ cs.forEach(([cx,cy],i)=>{
+  if(S.outline)out+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#000" stroke-width="0.3"/>`;
+  const {lines,f}=fit(S.texts[i]||"",R);
+  $("i"+i).textContent=f?`Font size ${(f/0.3528).toFixed(1)} pt`:"";
+  const used=lines.filter(l=>l.words.length),last=used[used.length-1];
+  out+=`<g font-family="${esc(S.fam)}" font-size="${f.toFixed(3)}" fill="#000">`;
+  used.forEach(l=>{
+   const tot=l.words.reduce((a,b)=>a+b.w,0),n=l.words.length;
+   let gap,x;
+   if(l!==last&&n>1){gap=(l.w-tot)/(n-1);x=-l.w/2}
+   else{gap=w1(" ")*f;x=-(tot+gap*(n-1))/2}
+   l.words.forEach(wd=>{out+=`<text x="${(cx+x).toFixed(2)}" y="${(cy+l.y).toFixed(2)}">${esc(wd.t)}</text>`;x+=wd.w+gap});
+  });
+  out+=`</g>`;
+ });
+ $("sheet").innerHTML=out+`</svg>`;
+}
+$("printBtn").onclick=()=>window.print();
+draw();
+</script>
+</body>
+</html>

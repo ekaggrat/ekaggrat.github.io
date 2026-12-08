@@ -1,0 +1,2160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A4 4-Quadrant Graph Paper — Ekaggrat Singh Kalsi</title>
+  <style>
+    /* =========================================================================
+       Design Tokens & Base Reset (ekaggrat.com Minimal Architectural Style)
+       100% Offline, Zero External Dependencies
+       ========================================================================= */
+    :root {
+      --bg-app: #f7f7f7;
+      --bg-sidebar: #ffffff;
+      --bg-subtle: #f4f4f4;
+      --bg-hover: #eaeaea;
+      --border-light: #e5e5e5;
+      --border-mid: #cccccc;
+      --border-strong: #111111;
+      --text-primary: #111111;
+      --text-secondary: #444444;
+      --text-muted: #777777;
+      --text-faint: #999999;
+      --accent: #111111;
+      --accent-hover: #2a2a2a;
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+      --shadow-sheet: 0 12px 36px -8px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.08);
+      --font-sans: "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .font-mono-code {
+      font-family: var(--font-mono);
+    }
+
+    /* =========================================================================
+       App Shell Layout
+       ========================================================================= */
+    #app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    @media (min-width: 1024px) {
+      #app-shell {
+        flex-direction: row;
+        height: 100vh;
+        overflow: hidden;
+      }
+    }
+
+    /* Left Control Sidebar */
+    .sidebar {
+      width: 100%;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    @media (min-width: 1024px) {
+      .sidebar {
+        width: 390px;
+        height: 100vh;
+        border-bottom: none;
+        border-right: 1px solid var(--border-light);
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .sidebar {
+        width: 415px;
+      }
+    }
+
+    .sidebar-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--bg-sidebar);
+      flex-shrink: 0;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--text-primary);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 0px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-home:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .site-wordmark {
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .site-wordmark:hover {
+      color: var(--text-primary);
+    }
+
+    .title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 0px;
+      background: var(--accent);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+
+    .btn-reset {
+      background: #ffffff;
+      border: 1px solid var(--border-mid);
+      border-radius: 0px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .btn-reset:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Scrollable Controls Body */
+    .sidebar-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sidebar-body::-webkit-scrollbar {
+      width: 5px;
+    }
+    .sidebar-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .sidebar-body::-webkit-scrollbar-thumb {
+      background: #dcdcdc;
+    }
+    .sidebar-body::-webkit-scrollbar-thumb:hover {
+      background: #b0b0b0;
+    }
+
+    /* Control Cards */
+    .control-card {
+      background: #fafafa;
+      border: 1px solid var(--border-light);
+      border-radius: 0px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .card-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-badge {
+      width: 18px;
+      height: 18px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+    }
+
+    .meta-badge {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      padding: 2px 7px;
+      background: #ffffff;
+      border: 1px solid var(--border-mid);
+      color: var(--text-secondary);
+    }
+
+    /* Presets Grid */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .preset-btn {
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 0px;
+      border: 1px solid var(--border-mid);
+      background: #ffffff;
+      color: var(--text-primary);
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .preset-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .preset-btn .preset-name {
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .preset-btn .preset-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .preset-btn.active .preset-sub {
+      color: #cccccc;
+    }
+
+    /* Grid & Field Helpers */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 10px;
+      align-items: end;
+    }
+
+    .col-span-3 { grid-column: span 3; }
+    .col-span-4 { grid-column: span 4; }
+    .col-span-5 { grid-column: span 5; }
+    .col-span-7 { grid-column: span 7; }
+    .col-span-8 { grid-column: span 8; }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .field-label-sm {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .inline-input-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Segmented & Quick Select Buttons */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border: 1px solid var(--border-mid);
+      background: #ffffff;
+    }
+
+    .seg-btn {
+      border: none;
+      border-right: 1px solid var(--border-light);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 6px 8px;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn:last-child {
+      border-right: none;
+    }
+
+    .seg-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border-mid);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-family: var(--font-mono);
+      padding: 5px 6px;
+      border-radius: 0px;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .chip-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Inputs & Selects */
+    .text-input,
+    .select-input {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border-mid);
+      border-radius: 0px;
+      padding: 5px 8px;
+      font-size: 12px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .text-input:focus,
+    .select-input:focus {
+      border-color: var(--border-strong);
+    }
+
+    .num-compact {
+      width: 62px;
+      text-align: right;
+      font-family: var(--font-mono);
+    }
+
+    .color-input {
+      width: 100%;
+      height: 28px;
+      border-radius: 0px;
+      border: 1px solid var(--border-mid);
+      background: #ffffff;
+      padding: 2px;
+      cursor: pointer;
+    }
+
+    .color-input:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: var(--border-mid);
+      border-radius: 0px;
+      outline: none;
+      cursor: pointer;
+      margin: 6px 0;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 0px;
+      background: var(--accent);
+      border: 1px solid #ffffff;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 0px;
+      background: var(--accent);
+      border: 1px solid #ffffff;
+      cursor: pointer;
+    }
+
+    /* Checkboxes */
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-label-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 0;
+      border-radius: 0px;
+    }
+
+    .inner-divider {
+      border: 0;
+      border-top: 1px solid var(--border-light);
+      margin: 2px 0;
+    }
+
+    /* Sidebar Footer Actions */
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border-light);
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 0px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      padding: 8px 10px;
+      border: 1px solid var(--border-mid);
+      border-radius: 0px;
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* =========================================================================
+       Right Drafting Workspace
+       ========================================================================= */
+    .drafting-workspace {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background-color: #f4f4f4;
+      background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+      background-size: 20px 20px;
+      position: relative;
+      min-height: 560px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 1024px) {
+      .drafting-workspace {
+        height: 100vh;
+      }
+    }
+
+    .workspace-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      background: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .spec-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .spec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      background: #fafafa;
+      border: 1px solid var(--border-mid);
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .range-readout {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    /* Zoom Controls */
+    .zoom-toolbar {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-mid);
+      background: #ffffff;
+    }
+
+    .zoom-icon-btn {
+      border: none;
+      border-right: 1px solid var(--border-light);
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .zoom-icon-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .zoom-label {
+      padding: 0 10px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--text-primary);
+      min-width: 54px;
+      text-align: center;
+      user-select: none;
+    }
+
+    .zoom-mode-btn {
+      border: none;
+      border-left: 1px solid var(--border-light);
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .zoom-mode-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .zoom-mode-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Paper Viewport */
+    #preview-viewport {
+      flex: 1;
+      overflow: auto;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    #paper-frame {
+      background: #ffffff;
+      box-shadow: var(--shadow-sheet);
+      transition: width 0.15s ease, height 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    /* Toast Notification */
+    #toast-banner {
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
+      background: var(--accent);
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* True 1:1 Print Rules */
+    #print-sheet-container {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100%;
+        height: 100%;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      #app-shell,
+      #toast-banner {
+        display: none !important;
+      }
+
+      #print-sheet-container {
+        display: block !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        z-index: 99999;
+      }
+
+      #print-sheet-container svg {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Interactive Application Shell -->
+  <div id="app-shell">
+
+    <!-- LEFT SIDEBAR: Controls & Precision Parameters -->
+    <aside class="sidebar">
+      
+      <!-- Navigation & Brand Header -->
+      <header class="sidebar-header">
+        <nav class="nav-bar" aria-label="Site Navigation">
+          <a href="../index.html" class="btn-home" title="Back to Tools index">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Tools</span>
+          </a>
+          <a href="../../index.html" class="site-wordmark">Ekaggrat Singh Kalsi</a>
+        </nav>
+
+        <div class="title-bar">
+          <div class="brand">
+            <div class="brand-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 3h18v18H3z" stroke-opacity="0.35"/>
+                <path d="M12 2v20M2 12h20" stroke-width="2.2"/>
+                <path d="M12 2l-2 2.5M12 2l2 2.5M22 12l-2.5-2M22 12l-2.5 2"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="brand-title">A4 Cartesian Grid</h1>
+              <p class="brand-sub">210×297mm · 4-Quadrant Precision</p>
+            </div>
+          </div>
+          <button id="btn-reset" type="button" title="Reset all settings to defaults" class="btn-reset">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+            Reset
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Control Sections -->
+      <div class="sidebar-body">
+
+        <!-- Quick Presets -->
+        <section class="control-card">
+          <div class="card-header">
+            <span class="card-title">Drafting Presets</span>
+            <span id="active-preset-badge" class="meta-badge">Engineering 10mm</span>
+          </div>
+          <div class="preset-grid">
+            <button type="button" data-preset="engineering" class="preset-btn active">
+              <div class="preset-name">Standard 1cm / 2mm</div>
+              <div class="preset-sub">10mm major · 5 sub</div>
+            </button>
+            <button type="button" data-preset="classic5mm" class="preset-btn">
+              <div class="preset-name">5mm Classic Math</div>
+              <div class="preset-sub">5mm major · No minor</div>
+            </button>
+            <button type="button" data-preset="largePrint" class="preset-btn">
+              <div class="preset-name">Large Print 2cm</div>
+              <div class="preset-sub">20mm major · Bold labels</div>
+            </button>
+            <button type="button" data-preset="millimeter" class="preset-btn">
+              <div class="preset-name">Fine 1mm Millimeter</div>
+              <div class="preset-sub">10mm major · 10 sub</div>
+            </button>
+          </div>
+        </section>
+
+        <!-- 1. Paper Setup -->
+        <section class="control-card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <span class="step-badge">1</span>
+              <h2 class="card-title">Paper Setup (ISO A4)</h2>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-label">Orientation</label>
+              <div class="segmented">
+                <button type="button" id="orient-portrait" class="seg-btn active">Portrait</button>
+                <button type="button" id="orient-landscape" class="seg-btn">Landscape</button>
+              </div>
+            </div>
+            <div>
+              <label for="page-margin" class="field-label">Page Margin (mm)</label>
+              <div class="inline-input-group">
+                <input id="page-margin" type="number" min="0" max="50" step="1" value="12" class="text-input font-mono-code tabular-nums" />
+                <span class="font-mono-code" style="font-size:11px; color:var(--text-muted);">mm</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row-between">
+            <label class="check-label">
+              <input id="show-border" type="checkbox" checked />
+              <span>Outer grid frame border</span>
+            </label>
+            <span id="printable-area-info" class="font-mono-code tabular-nums" style="font-size:11px; color:var(--text-muted);">186 × 273 mm</span>
+          </div>
+        </section>
+
+        <!-- 2. Major & Minor Grid Controls -->
+        <section class="control-card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <span class="step-badge">2</span>
+              <h2 class="card-title">Major &amp; Minor Grid</h2>
+            </div>
+          </div>
+
+          <!-- Major Grid Spacing -->
+          <div>
+            <div class="row-between" style="margin-bottom:6px;">
+              <label for="major-spacing" class="field-label" style="margin:0;">Major Grid Spacing</label>
+              <div class="inline-input-group">
+                <input id="major-spacing" type="number" min="2" max="50" step="0.5" value="10" class="text-input num-compact tabular-nums" />
+                <span class="font-mono-code" style="font-size:11px; color:var(--text-muted);">mm</span>
+              </div>
+            </div>
+            <div class="grid-4">
+              <button type="button" data-major="5" class="quick-major chip-btn">5mm</button>
+              <button type="button" data-major="10" class="quick-major chip-btn">10mm</button>
+              <button type="button" data-major="15" class="quick-major chip-btn">15mm</button>
+              <button type="button" data-major="20" class="quick-major chip-btn">20mm</button>
+            </div>
+          </div>
+
+          <!-- Major Grid Line Thickness & Color -->
+          <div class="grid-12">
+            <div class="col-span-7">
+              <div class="row-between">
+                <span class="field-label-sm">Major Thickness</span>
+                <span id="major-thick-val" class="font-mono-code tabular-nums" style="font-size:11px; color:var(--text-primary);">0.25 mm</span>
+              </div>
+              <input id="major-thickness" type="range" min="0.08" max="1.2" step="0.02" value="0.25" />
+            </div>
+            <div class="col-span-5" style="display:flex; gap:6px;">
+              <div style="flex:1;">
+                <label class="field-label-sm">Color</label>
+                <input id="major-color" type="color" value="#64748b" class="color-input" />
+              </div>
+              <div style="width:52px;">
+                <label class="field-label-sm">Opacity</label>
+                <input id="major-opacity" type="number" min="10" max="100" step="5" value="85" class="text-input font-mono-code tabular-nums" style="height:28px; padding:2px 5px;" />
+              </div>
+            </div>
+          </div>
+
+          <hr class="inner-divider" />
+
+          <!-- Minor Grid Toggle & Subdivisions -->
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="row-between">
+              <label class="check-label" style="font-weight:600; color:var(--text-primary);">
+                <input id="minor-enabled" type="checkbox" checked />
+                <span>Minor Grid Subdivisions</span>
+              </label>
+              <span id="minor-step-badge" class="font-mono-code tabular-nums" style="font-size:11px; color:var(--text-muted);">= 2.00 mm</span>
+            </div>
+
+            <div id="minor-controls-wrapper" style="display:flex; flex-direction:column; gap:10px; transition:opacity 0.15s;">
+              <div class="grid-5">
+                <button type="button" data-sub="2" class="sub-btn chip-btn">2</button>
+                <button type="button" data-sub="4" class="sub-btn chip-btn">4</button>
+                <button type="button" data-sub="5" class="sub-btn chip-btn active">5</button>
+                <button type="button" data-sub="10" class="sub-btn chip-btn">10</button>
+                <input id="minor-subdivisions" type="number" min="2" max="20" step="1" value="5" title="Custom subdivisions" class="text-input font-mono-code tabular-nums" style="text-align:center; padding:4px;" />
+              </div>
+
+              <!-- Minor Line Thickness & Color -->
+              <div class="grid-12">
+                <div class="col-span-7">
+                  <div class="row-between">
+                    <span class="field-label-sm">Minor Thickness</span>
+                    <span id="minor-thick-val" class="font-mono-code tabular-nums" style="font-size:11px; color:var(--text-primary);">0.10 mm</span>
+                  </div>
+                  <input id="minor-thickness" type="range" min="0.04" max="0.6" step="0.01" value="0.10" />
+                </div>
+                <div class="col-span-5" style="display:flex; gap:6px;">
+                  <div style="flex:1;">
+                    <label class="field-label-sm">Color</label>
+                    <input id="minor-color" type="color" value="#94a3b8" class="color-input" />
+                  </div>
+                  <div style="width:52px;">
+                    <label class="field-label-sm">Opacity</label>
+                    <input id="minor-opacity" type="number" min="5" max="100" step="5" value="45" class="text-input font-mono-code tabular-nums" style="height:28px; padding:2px 5px;" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. 4-Quadrant Axes Controls -->
+        <section class="control-card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <span class="step-badge">3</span>
+              <h2 class="card-title">4-Quadrant Cartesian Axes</h2>
+            </div>
+          </div>
+
+          <div class="grid-12">
+            <div class="col-span-8">
+              <div class="row-between">
+                <span class="field-label-sm">Axis Line Thickness</span>
+                <span id="axis-thick-val" class="font-mono-code tabular-nums" style="font-size:11px; color:var(--text-primary);">0.55 mm</span>
+              </div>
+              <input id="axis-thickness" type="range" min="0.2" max="1.8" step="0.05" value="0.55" />
+            </div>
+            <div class="col-span-4">
+              <label class="field-label-sm">Axis Color</label>
+              <input id="axis-color" type="color" value="#0f172a" class="color-input" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <label class="check-label">
+              <input id="axis-arrows" type="checkbox" checked />
+              <span>Axis arrowheads</span>
+            </label>
+            <label class="check-label">
+              <input id="axis-labels" type="checkbox" checked />
+              <span>'x' &amp; 'y' labels</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- 4. Axis Numbering & Tick Marks -->
+        <section class="control-card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <span class="step-badge">4</span>
+              <h2 class="card-title">Numbering &amp; Ticks</h2>
+            </div>
+            <label class="check-label-sm" style="font-weight:600; color:var(--text-primary);">
+              <input id="show-numbers" type="checkbox" checked />
+              <span>Enabled</span>
+            </label>
+          </div>
+
+          <div id="numbering-controls-wrapper" style="display:flex; flex-direction:column; gap:12px; transition:opacity 0.15s;">
+            <!-- Numbering Distance & Unit Multiplier -->
+            <div class="grid-2">
+              <div>
+                <label for="label-interval" class="field-label" title="Label every N major grid units">
+                  Numbering Distance
+                </label>
+                <div class="inline-input-group">
+                  <input id="label-interval" type="number" min="1" max="20" step="1" value="1" class="text-input font-mono-code tabular-nums" />
+                  <span style="font-size:10px; color:var(--text-muted);">majors</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="unit-multiplier" class="field-label" title="Numeric value represented by 1 major square">
+                  Scale / Major Unit
+                </label>
+                <input id="unit-multiplier" type="number" step="any" value="1" class="text-input font-mono-code tabular-nums" />
+              </div>
+            </div>
+
+            <!-- Font Size, Font Family & Color -->
+            <div class="grid-12">
+              <div class="col-span-4">
+                <label for="number-font-size" class="field-label-sm">Size (pt)</label>
+                <input id="number-font-size" type="number" min="4" max="24" step="0.5" value="8" class="text-input font-mono-code tabular-nums" />
+              </div>
+              <div class="col-span-5">
+                <label for="number-font-family" class="field-label-sm">Font Style</label>
+                <select id="number-font-family" class="select-input">
+                  <option value="Helvetica Neue, Helvetica, Arial, sans-serif">Sans-Serif</option>
+                  <option value="ui-monospace, Menlo, Consolas, monospace">Monospace</option>
+                  <option value="Georgia, 'Times New Roman', serif">Serif</option>
+                </select>
+              </div>
+              <div class="col-span-3">
+                <label class="field-label-sm">Color</label>
+                <input id="number-color" type="color" value="#0f172a" class="color-input" />
+              </div>
+            </div>
+
+            <!-- Toggles: Ticks, Origin 0, Negative Signs -->
+            <div class="grid-3">
+              <label class="check-label-sm">
+                <input id="show-ticks" type="checkbox" checked />
+                <span>Tick marks</span>
+              </label>
+              <label class="check-label-sm">
+                <input id="show-origin" type="checkbox" checked />
+                <span>Origin '0'</span>
+              </label>
+              <label class="check-label-sm">
+                <input id="show-negatives" type="checkbox" checked />
+                <span>Minus (−)</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Resolution & Export Settings -->
+        <section class="control-card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <span class="step-badge">5</span>
+              <h2 class="card-title">Resolution &amp; Output</h2>
+            </div>
+          </div>
+
+          <div>
+            <div class="row-between" style="margin-bottom:6px;">
+              <label class="field-label" style="margin:0;">Raster Export Resolution</label>
+              <span id="pixel-dims-badge" class="meta-badge tabular-nums">2480 × 3508 px</span>
+            </div>
+            <div class="grid-3">
+              <button type="button" data-dpi="150" class="dpi-btn chip-btn">150 DPI</button>
+              <button type="button" data-dpi="300" class="dpi-btn chip-btn active">300 DPI</button>
+              <button type="button" data-dpi="600" class="dpi-btn chip-btn">600 DPI</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Sticky Bottom Action Bar -->
+      <footer class="sidebar-footer">
+        <button id="btn-print" type="button" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9V2h12v7"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <path d="M6 14h12v8H6z"/>
+          </svg>
+          Print A4 (Exact 1:1 Scale)
+        </button>
+
+        <div class="grid-2">
+          <button id="btn-download-png" type="button" class="btn-secondary">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4H3v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span id="png-btn-label">PNG (300 DPI)</span>
+          </button>
+
+          <button id="btn-download-svg" type="button" class="btn-secondary">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4H3v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Vector SVG</span>
+          </button>
+        </div>
+      </footer>
+    </aside>
+
+    <!-- RIGHT WORKSPACE: Live Vector Preview & Zoom Controls -->
+    <main class="drafting-workspace">
+
+      <!-- Top Floating Toolbar -->
+      <header class="workspace-header">
+        <div class="spec-group">
+          <span class="spec-pill tabular-nums">
+            <span class="status-dot"></span>
+            <span id="sheet-spec-summary">A4 Portrait • 210 × 297 mm</span>
+          </span>
+          <span id="quadrant-range-summary" class="range-readout tabular-nums">
+            X: [−9, +9] • Y: [−13, +13]
+          </span>
+        </div>
+
+        <!-- Zoom & Scale Controls -->
+        <div class="zoom-toolbar">
+          <button id="zoom-out" type="button" title="Zoom Out" class="zoom-icon-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/>
+            </svg>
+          </button>
+          <span id="zoom-level-label" class="zoom-label tabular-nums">Fit</span>
+          <button id="zoom-in" type="button" title="Zoom In" class="zoom-icon-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+            </svg>
+          </button>
+          <button id="zoom-fit" type="button" class="zoom-mode-btn active">
+            Fit View
+          </button>
+          <button id="zoom-100" type="button" title="Preview at 100% physical screen size (96 DPI CSS reference)" class="zoom-mode-btn">
+            100% Actual
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Paper Stage -->
+      <div id="preview-viewport">
+        <!-- Paper Shadow Wrapper -->
+        <div id="paper-frame">
+          <!-- Crisp Vector SVG injected here -->
+        </div>
+      </div>
+
+      <!-- Toast Notification Banner -->
+      <div id="toast-banner">
+        <span style="width:6px; height:6px; background:#ffffff; display:inline-block;"></span>
+        <span id="toast-message">Export ready</span>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Dedicated 1:1 Print Container (Visible ONLY during @media print) -->
+  <div id="print-sheet-container"></div>
+
+  <script>
+    /**
+     * A4 4-Quadrant Graph Paper Generator
+     * Pure millimeter coordinate geometry (ISO A4: 210mm x 297mm).
+     * 100% offline, zero external dependencies.
+     */
+
+    const A4_SHORT_MM = 210;
+    const A4_LONG_MM = 297;
+    const MM_PER_INCH = 25.4;
+
+    const DEFAULT_STATE = {
+      orientation: 'portrait', // 'portrait' | 'landscape'
+      marginMm: 12,
+      showBorder: true,
+
+      majorSpacingMm: 10,
+      majorThicknessMm: 0.25,
+      majorColor: '#64748b',
+      majorOpacity: 85,
+
+      minorEnabled: true,
+      minorSubdivisions: 5,
+      minorThicknessMm: 0.10,
+      minorColor: '#94a3b8',
+      minorOpacity: 45,
+
+      axisThicknessMm: 0.55,
+      axisColor: '#0f172a',
+      axisArrows: true,
+      axisLabels: true,
+
+      showNumbers: true,
+      labelInterval: 1,       // label every N major grid lines
+      unitMultiplier: 1,      // value increment per major grid unit
+      numberFontSizePt: 8,
+      numberFontFamily: 'Helvetica Neue, Helvetica, Arial, sans-serif',
+      numberColor: '#0f172a',
+      showTicks: true,
+      showOrigin: true,
+      showNegatives: true,
+
+      dpi: 300,
+      zoomMode: 'fit',        // 'fit' | 'actual' | 'custom'
+      customZoom: 1.0
+    };
+
+    const PRESETS = {
+      engineering: {
+        name: 'Engineering 10mm',
+        majorSpacingMm: 10,
+        majorThicknessMm: 0.25,
+        majorColor: '#475569',
+        majorOpacity: 85,
+        minorEnabled: true,
+        minorSubdivisions: 5,
+        minorThicknessMm: 0.10,
+        minorColor: '#94a3b8',
+        minorOpacity: 45,
+        axisThicknessMm: 0.55,
+        axisColor: '#0f172a',
+        labelInterval: 1,
+        unitMultiplier: 1,
+        numberFontSizePt: 8
+      },
+      classic5mm: {
+        name: '5mm Classic Math',
+        majorSpacingMm: 5,
+        majorThicknessMm: 0.22,
+        majorColor: '#64748b',
+        majorOpacity: 80,
+        minorEnabled: false,
+        minorSubdivisions: 5,
+        minorThicknessMm: 0.08,
+        minorColor: '#cbd5e1',
+        minorOpacity: 40,
+        axisThicknessMm: 0.55,
+        axisColor: '#0f172a',
+        labelInterval: 2,
+        unitMultiplier: 1,
+        numberFontSizePt: 7.5
+      },
+      largePrint: {
+        name: 'Large Print 2cm',
+        majorSpacingMm: 20,
+        majorThicknessMm: 0.35,
+        majorColor: '#334155',
+        majorOpacity: 90,
+        minorEnabled: true,
+        minorSubdivisions: 2,
+        minorThicknessMm: 0.14,
+        minorColor: '#94a3b8',
+        minorOpacity: 50,
+        axisThicknessMm: 0.75,
+        axisColor: '#020617',
+        labelInterval: 1,
+        unitMultiplier: 1,
+        numberFontSizePt: 11
+      },
+      millimeter: {
+        name: 'Fine 1mm Millimeter',
+        majorSpacingMm: 10,
+        majorThicknessMm: 0.28,
+        majorColor: '#0284c7',
+        majorOpacity: 80,
+        minorEnabled: true,
+        minorSubdivisions: 10,
+        minorThicknessMm: 0.08,
+        minorColor: '#38bdf8',
+        minorOpacity: 40,
+        axisThicknessMm: 0.55,
+        axisColor: '#0f172a',
+        labelInterval: 1,
+        unitMultiplier: 1,
+        numberFontSizePt: 8
+      }
+    };
+
+    let state = { ...DEFAULT_STATE };
+
+    // DOM References
+    const els = {
+      orientPortrait: document.getElementById('orient-portrait'),
+      orientLandscape: document.getElementById('orient-landscape'),
+      pageMargin: document.getElementById('page-margin'),
+      showBorder: document.getElementById('show-border'),
+      printableAreaInfo: document.getElementById('printable-area-info'),
+
+      majorSpacing: document.getElementById('major-spacing'),
+      majorThickness: document.getElementById('major-thickness'),
+      majorThickVal: document.getElementById('major-thick-val'),
+      majorColor: document.getElementById('major-color'),
+      majorOpacity: document.getElementById('major-opacity'),
+
+      minorEnabled: document.getElementById('minor-enabled'),
+      minorControlsWrapper: document.getElementById('minor-controls-wrapper'),
+      minorStepBadge: document.getElementById('minor-step-badge'),
+      minorSubdivisions: document.getElementById('minor-subdivisions'),
+      minorThickness: document.getElementById('minor-thickness'),
+      minorThickVal: document.getElementById('minor-thick-val'),
+      minorColor: document.getElementById('minor-color'),
+      minorOpacity: document.getElementById('minor-opacity'),
+
+      axisThickness: document.getElementById('axis-thickness'),
+      axisThickVal: document.getElementById('axis-thick-val'),
+      axisColor: document.getElementById('axis-color'),
+      axisArrows: document.getElementById('axis-arrows'),
+      axisLabels: document.getElementById('axis-labels'),
+
+      showNumbers: document.getElementById('show-numbers'),
+      numberingControlsWrapper: document.getElementById('numbering-controls-wrapper'),
+      labelInterval: document.getElementById('label-interval'),
+      unitMultiplier: document.getElementById('unit-multiplier'),
+      numberFontSize: document.getElementById('number-font-size'),
+      numberFontFamily: document.getElementById('number-font-family'),
+      numberColor: document.getElementById('number-color'),
+      showTicks: document.getElementById('show-ticks'),
+      showOrigin: document.getElementById('show-origin'),
+      showNegatives: document.getElementById('show-negatives'),
+
+      pixelDimsBadge: document.getElementById('pixel-dims-badge'),
+      pngBtnLabel: document.getElementById('png-btn-label'),
+      activePresetBadge: document.getElementById('active-preset-badge'),
+
+      sheetSpecSummary: document.getElementById('sheet-spec-summary'),
+      quadrantRangeSummary: document.getElementById('quadrant-range-summary'),
+      previewViewport: document.getElementById('preview-viewport'),
+      paperFrame: document.getElementById('paper-frame'),
+      printSheetContainer: document.getElementById('print-sheet-container'),
+
+      zoomOut: document.getElementById('zoom-out'),
+      zoomIn: document.getElementById('zoom-in'),
+      zoomFit: document.getElementById('zoom-fit'),
+      zoom100: document.getElementById('zoom-100'),
+      zoomLevelLabel: document.getElementById('zoom-level-label'),
+
+      btnPrint: document.getElementById('btn-print'),
+      btnDownloadPng: document.getElementById('btn-download-png'),
+      btnDownloadSvg: document.getElementById('btn-download-svg'),
+      btnReset: document.getElementById('btn-reset'),
+
+      toastBanner: document.getElementById('toast-banner'),
+      toastMessage: document.getElementById('toast-message')
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      els.toastMessage.textContent = msg;
+      els.toastBanner.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        els.toastBanner.classList.remove('show');
+      }, 2800);
+    }
+
+    /**
+     * Format clean numbers without floating-point artifacts
+     */
+    function formatAxisNumber(val, showNegatives) {
+      const rounded = Math.round(val * 1e6) / 1e6;
+      const displayVal = showNegatives ? rounded : Math.abs(rounded);
+      return String(displayVal);
+    }
+
+    /**
+     * Core Vector Geometry Generator
+     */
+    function generateGraphPaperSVG(cfg) {
+      const pageW = cfg.orientation === 'portrait' ? A4_SHORT_MM : A4_LONG_MM;
+      const pageH = cfg.orientation === 'portrait' ? A4_LONG_MM : A4_SHORT_MM;
+
+      const margin = Math.max(0, Math.min(cfg.marginMm, Math.min(pageW, pageH) / 2 - 5));
+      const availW = pageW - 2 * margin;
+      const availH = pageH - 2 * margin;
+
+      const majorStep = Math.max(1, cfg.majorSpacingMm);
+      const subdivisions = Math.max(1, Math.round(cfg.minorSubdivisions));
+      const minorStep = majorStep / subdivisions;
+
+      const cx = pageW / 2;
+      const cy = pageH / 2;
+
+      const halfCols = Math.floor((availW / 2) / majorStep);
+      const halfRows = Math.floor((availH / 2) / majorStep);
+
+      const gridLeft = cx - halfCols * majorStep;
+      const gridRight = cx + halfCols * majorStep;
+      const gridTop = cy - halfRows * majorStep;
+      const gridBottom = cy + halfRows * majorStep;
+      const gridW = gridRight - gridLeft;
+      const gridH = gridBottom - gridTop;
+
+      const maxXVal = formatAxisNumber(halfCols * cfg.unitMultiplier, true);
+      const maxYVal = formatAxisNumber(halfRows * cfg.unitMultiplier, true);
+      els.quadrantRangeSummary.textContent = `X: [−${maxXVal}, +${maxXVal}] • Y: [−${maxYVal}, +${maxYVal}]`;
+
+      const minorLines = [];
+      const majorLines = [];
+
+      const totalHalfMinorCols = halfCols * subdivisions;
+      for (let i = -totalHalfMinorCols; i <= totalHalfMinorCols; i++) {
+        if (i === 0) continue;
+        const x = +(cx + i * minorStep).toFixed(4);
+        const isMajor = (i % subdivisions === 0);
+        if (isMajor) {
+          majorLines.push(`<line x1="${x}" y1="${gridTop}" x2="${x}" y2="${gridBottom}" />`);
+        } else if (cfg.minorEnabled && subdivisions > 1) {
+          minorLines.push(`<line x1="${x}" y1="${gridTop}" x2="${x}" y2="${gridBottom}" />`);
+        }
+      }
+
+      const totalHalfMinorRows = halfRows * subdivisions;
+      for (let j = -totalHalfMinorRows; j <= totalHalfMinorRows; j++) {
+        if (j === 0) continue;
+        const y = +(cy + j * minorStep).toFixed(4);
+        const isMajor = (j % subdivisions === 0);
+        if (isMajor) {
+          majorLines.push(`<line x1="${gridLeft}" y1="${y}" x2="${gridRight}" y2="${y}" />`);
+        } else if (cfg.minorEnabled && subdivisions > 1) {
+          minorLines.push(`<line x1="${gridLeft}" y1="${y}" x2="${gridRight}" y2="${y}" />`);
+        }
+      }
+
+      const fontSizeMm = +(cfg.numberFontSizePt * (MM_PER_INCH / 72)).toFixed(4);
+      const tickHalfLen = Math.max(0.9, cfg.axisThicknessMm * 2.1);
+      const labelOffsetMm = tickHalfLen + fontSizeMm * 0.45 + 0.5;
+
+      const ticks = [];
+      const labels = [];
+      const haloStrokeWidth = +(fontSizeMm * 0.35).toFixed(3);
+
+      const stepInterval = Math.max(1, Math.round(cfg.labelInterval));
+      for (let col = -halfCols; col <= halfCols; col++) {
+        if (col === 0) continue;
+        if (col % stepInterval !== 0) continue;
+
+        const x = +(cx + col * majorStep).toFixed(4);
+        if (cfg.axisArrows && Math.abs(col) === halfCols && (gridRight - x) < 3.5) continue;
+
+        if (cfg.showTicks && cfg.showNumbers) {
+          ticks.push(`<line x1="${x}" y1="${+(cy - tickHalfLen).toFixed(4)}" x2="${x}" y2="${+(cy + tickHalfLen).toFixed(4)}" />`);
+        }
+        if (cfg.showNumbers) {
+          const valText = formatAxisNumber(col * cfg.unitMultiplier, cfg.showNegatives);
+          const yText = +(cy + labelOffsetMm + fontSizeMm * 0.72).toFixed(4);
+          labels.push(`<text x="${x}" y="${yText}" text-anchor="middle">${valText}</text>`);
+        }
+      }
+
+      for (let row = -halfRows; row <= halfRows; row++) {
+        if (row === 0) continue;
+        if (row % stepInterval !== 0) continue;
+
+        const y = +(cy - row * majorStep).toFixed(4);
+        if (cfg.axisArrows && Math.abs(row) === halfRows && (y - gridTop) < 3.5) continue;
+
+        if (cfg.showTicks && cfg.showNumbers) {
+          ticks.push(`<line x1="${+(cx - tickHalfLen).toFixed(4)}" y1="${y}" x2="${+(cx + tickHalfLen).toFixed(4)}" y2="${y}" />`);
+        }
+        if (cfg.showNumbers) {
+          const valText = formatAxisNumber(row * cfg.unitMultiplier, cfg.showNegatives);
+          const xText = +(cx - labelOffsetMm).toFixed(4);
+          const yText = +(y + fontSizeMm * 0.35).toFixed(4);
+          labels.push(`<text x="${xText}" y="${yText}" text-anchor="end">${valText}</text>`);
+        }
+      }
+
+      if (cfg.showNumbers && cfg.showOrigin) {
+        const ox = +(cx - labelOffsetMm * 0.85).toFixed(4);
+        const oy = +(cy + labelOffsetMm + fontSizeMm * 0.72).toFixed(4);
+        labels.push(`<text x="${ox}" y="${oy}" text-anchor="end">0</text>`);
+      }
+
+      let arrowsMarkup = '';
+      let axisEndLabelsMarkup = '';
+      const arrowLen = Math.max(2.6, cfg.axisThicknessMm * 4.8);
+      const arrowHalfW = arrowLen * 0.45;
+
+      const axisExtend = cfg.axisArrows ? Math.min(2.5, margin * 0.4) : 0;
+      const axLeft = +(gridLeft - axisExtend).toFixed(4);
+      const axRight = +(gridRight + axisExtend).toFixed(4);
+      const axTop = +(gridTop - axisExtend).toFixed(4);
+      const axBottom = +(gridBottom + axisExtend).toFixed(4);
+
+      if (cfg.axisArrows) {
+        arrowsMarkup = `
+          <g fill="${cfg.axisColor}">
+            <polygon points="${axRight},${cy} ${(axRight - arrowLen).toFixed(4)},${(cy - arrowHalfW).toFixed(4)} ${(axRight - arrowLen).toFixed(4)},${(cy + arrowHalfW).toFixed(4)}" />
+            <polygon points="${axLeft},${cy} ${(axLeft + arrowLen).toFixed(4)},${(cy - arrowHalfW).toFixed(4)} ${(axLeft + arrowLen).toFixed(4)},${(cy + arrowHalfW).toFixed(4)}" />
+            <polygon points="${cx},${axTop} ${(cx - arrowHalfW).toFixed(4)},${(axTop + arrowLen).toFixed(4)} ${(cx + arrowHalfW).toFixed(4)},${(axTop + arrowLen).toFixed(4)}" />
+            <polygon points="${cx},${axBottom} ${(cx - arrowHalfW).toFixed(4)},${(axBottom - arrowLen).toFixed(4)} ${(cx + arrowHalfW).toFixed(4)},${(axBottom - arrowLen).toFixed(4)}" />
+          </g>
+        `;
+      }
+
+      if (cfg.axisLabels) {
+        const endFontSize = +(Math.max(fontSizeMm * 1.25, 3.2)).toFixed(4);
+        const xLabelX = +(axRight - 0.5).toFixed(4);
+        const xLabelY = +(cy - arrowHalfW - 1.2).toFixed(4);
+        const yLabelX = +(cx + arrowHalfW + 1.4).toFixed(4);
+        const yLabelY = +(axTop + endFontSize * 0.9).toFixed(4);
+
+        axisEndLabelsMarkup = `
+          <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" font-size="${endFontSize}" fill="${cfg.axisColor}">
+            <text x="${xLabelX}" y="${xLabelY}" text-anchor="end" stroke="#ffffff" stroke-width="${haloStrokeWidth}" paint-order="stroke fill">x</text>
+            <text x="${yLabelX}" y="${yLabelY}" text-anchor="start" stroke="#ffffff" stroke-width="${haloStrokeWidth}" paint-order="stroke fill">y</text>
+          </g>
+        `;
+      }
+
+      const outerBorderMarkup = cfg.showBorder
+        ? `<rect x="${gridLeft}" y="${gridTop}" width="${gridW.toFixed(4)}" height="${gridH.toFixed(4)}" fill="none" stroke="${cfg.majorColor}" stroke-opacity="${(cfg.majorOpacity / 100).toFixed(2)}" stroke-width="${Math.max(cfg.majorThicknessMm, 0.3)}" />`
+        : '';
+
+      return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${pageW}mm" height="${pageH}mm" viewBox="0 0 ${pageW} ${pageH}">
+  <rect x="0" y="0" width="${pageW}" height="${pageH}" fill="#ffffff" />
+
+  ${cfg.minorEnabled && minorLines.length > 0 ? `
+  <g stroke="${cfg.minorColor}" stroke-opacity="${(cfg.minorOpacity / 100).toFixed(2)}" stroke-width="${cfg.minorThicknessMm}" shape-rendering="geometricPrecision">
+    ${minorLines.join('\n    ')}
+  </g>` : ''}
+
+  <g stroke="${cfg.majorColor}" stroke-opacity="${(cfg.majorOpacity / 100).toFixed(2)}" stroke-width="${cfg.majorThicknessMm}" shape-rendering="geometricPrecision">
+    ${majorLines.join('\n    ')}
+  </g>
+
+  ${outerBorderMarkup}
+
+  <g stroke="${cfg.axisColor}" stroke-width="${cfg.axisThicknessMm}" stroke-linecap="butt">
+    <line x1="${axLeft}" y1="${cy}" x2="${axRight}" y2="${cy}" />
+    <line x1="${cx}" y1="${axTop}" x2="${cx}" y2="${axBottom}" />
+  </g>
+
+  ${arrowsMarkup}
+
+  ${ticks.length > 0 ? `
+  <g stroke="${cfg.axisColor}" stroke-width="${+(cfg.axisThicknessMm * 0.85).toFixed(3)}">
+    ${ticks.join('\n    ')}
+  </g>` : ''}
+
+  ${labels.length > 0 ? `
+  <g font-family="${cfg.numberFontFamily.replace(/"/g, "'")}" font-size="${fontSizeMm}" font-weight="500" fill="${cfg.numberColor}" stroke="#ffffff" stroke-width="${haloStrokeWidth}" stroke-linejoin="round" paint-order="stroke fill">
+    ${labels.join('\n    ')}
+  </g>` : ''}
+
+  ${axisEndLabelsMarkup}
+</svg>`;
+    }
+
+    /**
+     * Update Preview Sizing & Zoom Scale
+     */
+    function applyPreviewScale() {
+      const pageW = state.orientation === 'portrait' ? A4_SHORT_MM : A4_LONG_MM;
+      const pageH = state.orientation === 'portrait' ? A4_LONG_MM : A4_SHORT_MM;
+
+      const pxPerMm = 96 / MM_PER_INCH;
+      const naturalW = pageW * pxPerMm;
+      const naturalH = pageH * pxPerMm;
+
+      let scale = 1;
+      if (state.zoomMode === 'fit') {
+        const vpRect = els.previewViewport.getBoundingClientRect();
+        const pad = window.innerWidth < 640 ? 32 : 56;
+        const availW = Math.max(240, vpRect.width - pad);
+        const availH = Math.max(300, vpRect.height - pad);
+        scale = Math.min(availW / naturalW, availH / naturalH);
+        els.zoomLevelLabel.textContent = `${Math.round(scale * 100)}%`;
+      } else if (state.zoomMode === 'actual') {
+        scale = 1.0;
+        els.zoomLevelLabel.textContent = '100%';
+      } else {
+        scale = state.customZoom;
+        els.zoomLevelLabel.textContent = `${Math.round(scale * 100)}%`;
+      }
+
+      const scaledW = Math.round(naturalW * scale);
+      const scaledH = Math.round(naturalH * scale);
+
+      els.paperFrame.style.width = `${scaledW}px`;
+      els.paperFrame.style.height = `${scaledH}px`;
+
+      const svgEl = els.paperFrame.querySelector('svg');
+      if (svgEl) {
+        svgEl.style.width = '100%';
+        svgEl.style.height = '100%';
+        svgEl.style.display = 'block';
+      }
+
+      els.zoomFit.classList.toggle('active', state.zoomMode === 'fit');
+      els.zoom100.classList.toggle('active', state.zoomMode === 'actual');
+    }
+
+    /**
+     * Master Render & UI Sync Function
+     */
+    function renderAll() {
+      const pageW = state.orientation === 'portrait' ? A4_SHORT_MM : A4_LONG_MM;
+      const pageH = state.orientation === 'portrait' ? A4_LONG_MM : A4_SHORT_MM;
+      const availW = Math.max(0, pageW - 2 * state.marginMm);
+      const availH = Math.max(0, pageH - 2 * state.marginMm);
+
+      els.printableAreaInfo.textContent = `${availW} × ${availH} mm`;
+      els.sheetSpecSummary.textContent = `A4 ${state.orientation === 'portrait' ? 'Portrait' : 'Landscape'} • ${pageW} × ${pageH} mm`;
+      els.majorThickVal.textContent = `${Number(state.majorThicknessMm).toFixed(2)} mm`;
+      els.minorThickVal.textContent = `${Number(state.minorThicknessMm).toFixed(2)} mm`;
+      els.axisThickVal.textContent = `${Number(state.axisThicknessMm).toFixed(2)} mm`;
+
+      const minorMm = state.majorSpacingMm / Math.max(1, state.minorSubdivisions);
+      els.minorStepBadge.textContent = state.minorEnabled ? `= ${minorMm.toFixed(2)} mm` : 'Off';
+
+      els.minorControlsWrapper.style.opacity = state.minorEnabled ? '1' : '0.4';
+      els.minorControlsWrapper.style.pointerEvents = state.minorEnabled ? 'auto' : 'none';
+
+      els.numberingControlsWrapper.style.opacity = state.showNumbers ? '1' : '0.4';
+      els.numberingControlsWrapper.style.pointerEvents = state.showNumbers ? 'auto' : 'none';
+
+      const pxW = Math.round((pageW / MM_PER_INCH) * state.dpi);
+      const pxH = Math.round((pageH / MM_PER_INCH) * state.dpi);
+      els.pixelDimsBadge.textContent = `${pxW} × ${pxH} px`;
+      els.pngBtnLabel.textContent = `PNG (${state.dpi} DPI)`;
+
+      els.orientPortrait.classList.toggle('active', state.orientation === 'portrait');
+      els.orientLandscape.classList.toggle('active', state.orientation === 'landscape');
+
+      document.querySelectorAll('.sub-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.sub) === Number(state.minorSubdivisions));
+      });
+
+      document.querySelectorAll('.dpi-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.dpi) === Number(state.dpi));
+      });
+
+      const svgMarkup = generateGraphPaperSVG(state);
+      els.paperFrame.innerHTML = svgMarkup;
+      els.printSheetContainer.innerHTML = svgMarkup;
+
+      applyPreviewScale();
+    }
+
+    /**
+     * Sync form input values from state object
+     */
+    function syncInputsFromState() {
+      els.pageMargin.value = state.marginMm;
+      els.showBorder.checked = state.showBorder;
+
+      els.majorSpacing.value = state.majorSpacingMm;
+      els.majorThickness.value = state.majorThicknessMm;
+      els.majorColor.value = state.majorColor;
+      els.majorOpacity.value = state.majorOpacity;
+
+      els.minorEnabled.checked = state.minorEnabled;
+      els.minorSubdivisions.value = state.minorSubdivisions;
+      els.minorThickness.value = state.minorThicknessMm;
+      els.minorColor.value = state.minorColor;
+      els.minorOpacity.value = state.minorOpacity;
+
+      els.axisThickness.value = state.axisThicknessMm;
+      els.axisColor.value = state.axisColor;
+      els.axisArrows.checked = state.axisArrows;
+      els.axisLabels.checked = state.axisLabels;
+
+      els.showNumbers.checked = state.showNumbers;
+      els.labelInterval.value = state.labelInterval;
+      els.unitMultiplier.value = state.unitMultiplier;
+      els.numberFontSize.value = state.numberFontSizePt;
+      els.numberFontFamily.value = state.numberFontFamily;
+      els.numberColor.value = state.numberColor;
+      els.showTicks.checked = state.showTicks;
+      els.showOrigin.checked = state.showOrigin;
+      els.showNegatives.checked = state.showNegatives;
+    }
+
+    /**
+     * Export Vector SVG File
+     */
+    function downloadSVG() {
+      try {
+        const svgContent = generateGraphPaperSVG(state);
+        const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `A4-4Quadrant-Grid-${state.majorSpacingMm}mm-${state.orientation}.svg`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Vector SVG downloaded');
+      } catch (err) {
+        console.error('SVG export error:', err);
+        showToast('Failed to export SVG');
+      }
+    }
+
+    /**
+     * Export High-Resolution Raster PNG File at Selected DPI
+     */
+    function downloadPNG() {
+      try {
+        const pageW = state.orientation === 'portrait' ? A4_SHORT_MM : A4_LONG_MM;
+        const pageH = state.orientation === 'portrait' ? A4_LONG_MM : A4_SHORT_MM;
+        const pxW = Math.round((pageW / MM_PER_INCH) * state.dpi);
+        const pxH = Math.round((pageH / MM_PER_INCH) * state.dpi);
+
+        const svgContent = generateGraphPaperSVG(state);
+        const svgBlob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = pxW;
+          canvas.height = pxH;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, pxW, pxH);
+          ctx.drawImage(img, 0, 0, pxW, pxH);
+          URL.revokeObjectURL(url);
+
+          canvas.toBlob((blob) => {
+            if (!blob) {
+              showToast('PNG generation failed');
+              return;
+            }
+            const pngUrl = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = pngUrl;
+            a.download = `A4-4Quadrant-Grid-${state.majorSpacingMm}mm-${state.dpi}DPI.png`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(pngUrl);
+            showToast(`Exported ${pxW}×${pxH}px PNG (${state.dpi} DPI)`);
+          }, 'image/png');
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          showToast('Error rasterizing graph paper');
+        };
+        img.src = url;
+      } catch (err) {
+        console.error('PNG export error:', err);
+        showToast('Failed to export PNG');
+      }
+    }
+
+    /**
+     * Trigger Exact 1:1 A4 Browser Print
+     */
+    function triggerPrint() {
+      let dynamicPageStyle = document.getElementById('dynamic-print-page-style');
+      if (!dynamicPageStyle) {
+        dynamicPageStyle = document.createElement('style');
+        dynamicPageStyle.id = 'dynamic-print-page-style';
+        document.head.appendChild(dynamicPageStyle);
+      }
+      dynamicPageStyle.textContent = `
+        @media print {
+          @page {
+            size: A4 ${state.orientation};
+            margin: 0;
+          }
+        }
+      `;
+      window.print();
+    }
+
+    // Event Listeners Binding
+    els.orientPortrait.addEventListener('click', () => {
+      state.orientation = 'portrait';
+      renderAll();
+    });
+
+    els.orientLandscape.addEventListener('click', () => {
+      state.orientation = 'landscape';
+      renderAll();
+    });
+
+    els.pageMargin.addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      if (!isNaN(val) && val >= 0) {
+        state.marginMm = Math.min(60, val);
+        renderAll();
+      }
+    });
+
+    els.showBorder.addEventListener('change', (e) => {
+      state.showBorder = e.target.checked;
+      renderAll();
+    });
+
+    els.majorSpacing.addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      if (!isNaN(val) && val >= 1) {
+        state.majorSpacingMm = Math.min(100, val);
+        renderAll();
+      }
+    });
+
+    document.querySelectorAll('.quick-major').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.majorSpacingMm = parseFloat(btn.dataset.major);
+        els.majorSpacing.value = state.majorSpacingMm;
+        renderAll();
+      });
+    });
+
+    els.majorThickness.addEventListener('input', (e) => {
+      state.majorThicknessMm = parseFloat(e.target.value);
+      renderAll();
+    });
+
+    els.majorColor.addEventListener('input', (e) => {
+      state.majorColor = e.target.value;
+      renderAll();
+    });
+
+    els.majorOpacity.addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      if (!isNaN(val)) {
+        state.majorOpacity = Math.max(5, Math.min(100, val));
+        renderAll();
+      }
+    });
+
+    els.minorEnabled.addEventListener('change', (e) => {
+      state.minorEnabled = e.target.checked;
+      renderAll();
+    });
+
+    document.querySelectorAll('.sub-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.minorSubdivisions = parseInt(btn.dataset.sub, 10);
+        els.minorSubdivisions.value = state.minorSubdivisions;
+        if (!state.minorEnabled) {
+          state.minorEnabled = true;
+          els.minorEnabled.checked = true;
+        }
+        renderAll();
+      });
+    });
+
+    els.minorSubdivisions.addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      if (!isNaN(val) && val >= 1) {
+        state.minorSubdivisions = Math.min(25, val);
+        renderAll();
+      }
+    });
+
+    els.minorThickness.addEventListener('input', (e) => {
+      state.minorThicknessMm = parseFloat(e.target.value);
+      renderAll();
+    });
+
+    els.minorColor.addEventListener('input', (e) => {
+      state.minorColor = e.target.value;
+      renderAll();
+    });
+
+    els.minorOpacity.addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      if (!isNaN(val)) {
+        state.minorOpacity = Math.max(5, Math.min(100, val));
+        renderAll();
+      }
+    });
+
+    els.axisThickness.addEventListener('input', (e) => {
+      state.axisThicknessMm = parseFloat(e.target.value);
+      renderAll();
+    });
+
+    els.axisColor.addEventListener('input', (e) => {
+      state.axisColor = e.target.value;
+      renderAll();
+    });
+
+    els.axisArrows.addEventListener('change', (e) => {
+      state.axisArrows = e.target.checked;
+      renderAll();
+    });
+
+    els.axisLabels.addEventListener('change', (e) => {
+      state.axisLabels = e.target.checked;
+      renderAll();
+    });
+
+    els.showNumbers.addEventListener('change', (e) => {
+      state.showNumbers = e.target.checked;
+      renderAll();
+    });
+
+    els.labelInterval.addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      if (!isNaN(val) && val >= 1) {
+        state.labelInterval = Math.min(50, val);
+        renderAll();
+      }
+    });
+
+    els.unitMultiplier.addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      if (!isNaN(val) && val !== 0) {
+        state.unitMultiplier = val;
+        renderAll();
+      }
+    });
+
+    els.numberFontSize.addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      if (!isNaN(val) && val >= 3) {
+        state.numberFontSizePt = Math.min(36, val);
+        renderAll();
+      }
+    });
+
+    els.numberFontFamily.addEventListener('change', (e) => {
+      state.numberFontFamily = e.target.value;
+      renderAll();
+    });
+
+    els.numberColor.addEventListener('input', (e) => {
+      state.numberColor = e.target.value;
+      renderAll();
+    });
+
+    els.showTicks.addEventListener('change', (e) => {
+      state.showTicks = e.target.checked;
+      renderAll();
+    });
+
+    els.showOrigin.addEventListener('change', (e) => {
+      state.showOrigin = e.target.checked;
+      renderAll();
+    });
+
+    els.showNegatives.addEventListener('change', (e) => {
+      state.showNegatives = e.target.checked;
+      renderAll();
+    });
+
+    document.querySelectorAll('.dpi-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.dpi = parseInt(btn.dataset.dpi, 10);
+        renderAll();
+      });
+    });
+
+    // Presets Handling
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.preset;
+        const preset = PRESETS[key];
+        if (!preset) return;
+
+        Object.assign(state, preset);
+        els.activePresetBadge.textContent = preset.name;
+
+        document.querySelectorAll('.preset-btn').forEach(b => {
+          b.classList.toggle('active', b === btn);
+        });
+
+        syncInputsFromState();
+        renderAll();
+        showToast(`Applied "${preset.name}" preset`);
+      });
+    });
+
+    // Reset Button
+    els.btnReset.addEventListener('click', () => {
+      state = { ...DEFAULT_STATE };
+      els.activePresetBadge.textContent = 'Engineering 10mm';
+      document.querySelectorAll('.preset-btn').forEach((b, idx) => {
+        b.classList.toggle('active', idx === 0);
+      });
+      syncInputsFromState();
+      renderAll();
+      showToast('Reset to default A4 engineering settings');
+    });
+
+    // Zoom Controls
+    els.zoomFit.addEventListener('click', () => {
+      state.zoomMode = 'fit';
+      applyPreviewScale();
+    });
+
+    els.zoom100.addEventListener('click', () => {
+      state.zoomMode = 'actual';
+      state.customZoom = 1.0;
+      applyPreviewScale();
+    });
+
+    els.zoomIn.addEventListener('click', () => {
+      if (state.zoomMode === 'fit') {
+        const currentPct = parseInt(els.zoomLevelLabel.textContent, 10) || 75;
+        state.customZoom = Math.min(2.5, (currentPct / 100) + 0.15);
+      } else {
+        state.customZoom = Math.min(2.5, (state.zoomMode === 'actual' ? 1.0 : state.customZoom) + 0.15);
+      }
+      state.zoomMode = 'custom';
+      applyPreviewScale();
+    });
+
+    els.zoomOut.addEventListener('click', () => {
+      if (state.zoomMode === 'fit') {
+        const currentPct = parseInt(els.zoomLevelLabel.textContent, 10) || 75;
+        state.customZoom = Math.max(0.25, (currentPct / 100) - 0.15);
+      } else {
+        state.customZoom = Math.max(0.25, (state.zoomMode === 'actual' ? 1.0 : state.customZoom) - 0.15);
+      }
+      state.zoomMode = 'custom';
+      applyPreviewScale();
+    });
+
+    // Output Actions
+    els.btnPrint.addEventListener('click', triggerPrint);
+    els.btnDownloadPng.addEventListener('click', downloadPNG);
+    els.btnDownloadSvg.addEventListener('click', downloadSVG);
+
+    // Responsive Resize Handler
+    window.addEventListener('resize', () => {
+      if (state.zoomMode === 'fit') {
+        applyPreviewScale();
+      }
+    });
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      syncInputsFromState();
+      renderAll();
+    });
+  </script>
+</body>
+</html>

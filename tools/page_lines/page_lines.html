@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A4 Horizontal Lined Paper — Ekaggrat Singh Kalsi</title>
+  <style>
+    /* =========================================================================
+       Design Tokens & Base Reset (ekaggrat.com Minimal Architectural Style)
+       100% Offline, Zero External Dependencies
+       ========================================================================= */
+    :root {
+      --bg-app: #f7f7f7;
+      --bg-sidebar: #ffffff;
+      --bg-subtle: #f4f4f4;
+      --bg-hover: #eaeaea;
+      --border-light: #e5e5e5;
+      --border-mid: #cccccc;
+      --border-strong: #111111;
+      --text-primary: #111111;
+      --text-secondary: #444444;
+      --text-muted: #777777;
+      --text-faint: #999999;
+      --accent: #111111;
+      --accent-hover: #2a2a2a;
+      --danger-bg: #fff5f5;
+      --danger-border: #e53e3e;
+      --danger-text: #9b2c2c;
+      --warn-bg: #fffdf5;
+      --warn-border: #d69e2e;
+      --warn-text: #744210;
+      --radius-sm: 0px;
+      --radius-md: 0px;
+      --radius-lg: 0px;
+      --shadow-sm: none;
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+      --shadow-sheet: 0 12px 36px -8px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.08);
+      --font-sans: "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.45;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       App Shell Layout (Responsive Desktop Split & Mobile Stack)
+       ========================================================================= */
+    #app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    @media (min-width: 1024px) {
+      #app-shell {
+        flex-direction: row;
+        height: 100vh;
+        overflow: hidden;
+      }
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: 100%;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    @media (min-width: 1024px) {
+      .sidebar {
+        width: 380px;
+        height: 100%;
+        border-bottom: none;
+        border-right: 1px solid var(--border-light);
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .sidebar {
+        width: 400px;
+      }
+    }
+
+    .sidebar-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--bg-sidebar);
+      flex-shrink: 0;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--text-primary);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 0px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-home:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .site-wordmark {
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .site-wordmark:hover {
+      color: var(--text-primary);
+    }
+
+    .title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 0px;
+      background: var(--accent);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost {
+      background: #ffffff;
+      border: 1px solid var(--border-mid);
+      border-radius: 0px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .btn-ghost:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Scrollable Controls Body */
+    .sidebar-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .sidebar-body::-webkit-scrollbar {
+      width: 5px;
+    }
+    .sidebar-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .sidebar-body::-webkit-scrollbar-thumb {
+      background: #dcdcdc;
+    }
+    .sidebar-body::-webkit-scrollbar-thumb:hover {
+      background: #b0b0b0;
+    }
+
+    .section-divider {
+      border: 0;
+      border-top: 1px solid var(--border-light);
+      margin: 0;
+    }
+
+    .control-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-primary);
+    }
+
+    .section-badge {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 2px 8px;
+      border-radius: 0px;
+    }
+
+    .section-meta {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Segmented Controls */
+    .segmented {
+      display: grid;
+      gap: 0;
+      padding: 0;
+      background: #ffffff;
+      border: 1px solid var(--border-mid);
+      border-radius: 0px;
+    }
+
+    .segmented-2 { grid-template-columns: repeat(2, 1fr); }
+    .segmented-3 { grid-template-columns: repeat(3, 1fr); }
+    .segmented-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .seg-btn {
+      border: none;
+      border-right: 1px solid var(--border-light);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 7px 6px;
+      border-radius: 0px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn:last-child {
+      border-right: none;
+    }
+
+    .seg-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .orient-icon {
+      display: inline-block;
+      border: 1.5px solid currentColor;
+      border-radius: 0px;
+    }
+    .orient-icon.portrait { width: 10px; height: 14px; }
+    .orient-icon.landscape { width: 14px; height: 10px; }
+
+    /* Grid & Field Rows */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .field-sub {
+      font-size: 11px;
+      color: var(--text-faint);
+      display: block;
+    }
+
+    .num-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .num-input {
+      width: 56px;
+      text-align: right;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 6px;
+      border: 1px solid var(--border-mid);
+      border-radius: 0px;
+      background: #ffffff;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .num-input:focus {
+      border-color: var(--border-strong);
+    }
+
+    .num-input:disabled {
+      background: var(--bg-subtle);
+      color: var(--text-faint);
+    }
+
+    .unit-label {
+      font-size: 11px;
+      color: var(--text-faint);
+      min-width: 20px;
+    }
+
+    /* Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: var(--border-mid);
+      border-radius: 0px;
+      outline: none;
+      cursor: pointer;
+      margin: 4px 0;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 0px;
+      background: var(--accent);
+      border: 1px solid #ffffff;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+      background: var(--accent-hover);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 0px;
+      background: var(--accent);
+      border: 1px solid #ffffff;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"]:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text-faint);
+      padding: 0 2px;
+      margin-top: -2px;
+    }
+
+    /* Lock Button */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 8px;
+      border-radius: 0px;
+      border: 1px solid var(--border-mid);
+      background: #ffffff;
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+
+    .btn-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Toggle Switch */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 34px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      background: #d4d4d4;
+      border: 1px solid #bdbdbd;
+      border-radius: 0px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .toggle-track::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      background: #ffffff;
+      border-radius: 0px;
+      transition: transform 0.18s ease;
+    }
+
+    .toggle-switch input:checked + .toggle-track {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .toggle-switch input:checked + .toggle-track::after {
+      transform: translateX(16px);
+    }
+
+    /* Checkbox Row */
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 4px 0;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 0;
+      border-radius: 0px;
+    }
+
+    /* Sub-panel box (for Column Lines expanded options) */
+    .sub-panel {
+      background: #fafafa;
+      border: 1px solid var(--border-light);
+      border-radius: 0px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sub-panel.disabled-panel {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .inline-hint {
+      font-size: 11px;
+      color: var(--warn-text);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 0px;
+      padding: 6px 8px;
+      line-height: 1.35;
+    }
+
+    /* Presets & Color Swatches */
+    .preset-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .preset-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-faint);
+      margin-right: 2px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border-mid);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 0px;
+      transition: all 0.12s;
+    }
+
+    .preset-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .swatch-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 0px;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      padding: 0;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.1);
+    }
+
+    .color-swatch.active {
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px var(--accent);
+    }
+
+    .color-picker-wrap {
+      position: relative;
+      width: 26px;
+      height: 26px;
+      border-radius: 0px;
+      border: 1px solid var(--border-mid);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.15s;
+    }
+
+    .color-picker-wrap:hover {
+      border-color: var(--border-strong);
+    }
+
+    .color-picker-wrap input[type="color"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .hex-readout {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* Sidebar Footer Actions */
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border-light);
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 0px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .export-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      padding: 8px 10px;
+      border: 1px solid var(--border-mid);
+      border-radius: 0px;
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-secondary:hover svg {
+      stroke: #ffffff;
+    }
+
+    .png-split {
+      display: flex;
+      border: 1px solid var(--border-mid);
+      border-radius: 0px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .png-split button {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .png-split button:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .png-split button:hover svg {
+      stroke: #ffffff;
+    }
+
+    .png-split select {
+      border: none;
+      border-left: 1px solid var(--border-mid);
+      background: #fafafa;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 4px 6px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       Right Preview Studio Canvas
+       ========================================================================= */
+    .studio {
+      flex: 1;
+      background-color: #f4f4f4;
+      background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+      background-size: 20px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      min-height: 540px;
+      position: relative;
+    }
+
+    @media (min-width: 1024px) {
+      .studio {
+        height: 100%;
+        overflow: hidden;
+        padding: 20px 28px;
+      }
+    }
+
+    .studio-topbar {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .specs-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      background: #ffffff;
+      border: 1px solid var(--border-mid);
+      border-radius: 0px;
+      padding: 8px 14px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .spec-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .spec-key {
+      color: var(--text-faint);
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.05em;
+    }
+
+    .spec-val {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .spec-sep {
+      width: 1px;
+      height: 12px;
+      background: var(--border-light);
+    }
+
+    .btn-guides {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 0px;
+      border: 1px solid var(--border-mid);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: all 0.15s;
+    }
+
+    .btn-guides:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-guides.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .warning-banner {
+      width: 100%;
+      max-width: 600px;
+      margin-bottom: 10px;
+      padding: 8px 14px;
+      border-radius: 0px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .sheet-stage {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      padding: 4px 0;
+    }
+
+    #sheet-frame {
+      background: #ffffff;
+      border-radius: 0px;
+      box-shadow: var(--shadow-sheet);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      max-height: 100%;
+      transition: aspect-ratio 0.2s ease;
+    }
+
+    #preview-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      user-select: none;
+    }
+
+    .studio-footer {
+      margin-top: 10px;
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .studio-footer strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       Toast Notifications
+       ========================================================================= */
+    #toast-container {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 10px 14px;
+      border-radius: 0px;
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.error {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    /* =========================================================================
+       1:1 Physical A4 Print Rules
+       ========================================================================= */
+    #print-mount {
+      display: none;
+    }
+
+    @media print {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+
+      #app-shell,
+      #toast-container {
+        display: none !important;
+      }
+
+      #print-mount {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 0 !important;
+      }
+
+      #print-mount svg {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+
+  <!-- Dynamic @page size updated by JS for exact Portrait / Landscape 1:1 print -->
+  <style id="dynamic-page-style">
+    @page {
+      size: 210mm 297mm;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell">
+    <!-- ==================== LEFT CONTROL SIDEBAR ==================== -->
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <nav class="nav-bar" aria-label="Site Navigation">
+          <a href="../index.html" class="btn-home" title="Back to Tools index">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Tools</span>
+          </a>
+          <a href="../../index.html" class="site-wordmark">Ekaggrat Singh Kalsi</a>
+        </nav>
+
+        <div class="title-bar">
+          <div class="brand">
+            <div class="brand-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+                <path d="M5 7h14M5 12h14M5 17h14" />
+                <path d="M12 4v16" opacity="0.55" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="brand-title">A4 Lined Paper</h1>
+              <p class="brand-sub">Millimeter Precision Generator</p>
+            </div>
+          </div>
+          <button id="btn-reset" type="button" class="btn-ghost" title="Reset all settings to defaults">Reset</button>
+        </div>
+      </header>
+
+      <div class="sidebar-body">
+        <!-- 1. PAPER SETUP -->
+        <section class="control-section" aria-labelledby="sec-paper">
+          <div class="section-header">
+            <h2 id="sec-paper" class="section-title">Paper Setup</h2>
+            <span id="paper-dims-label" class="section-meta tabular-nums">A4 · 210 × 297 mm</span>
+          </div>
+          <div class="segmented segmented-2">
+            <button id="btn-orient-portrait" type="button" class="seg-btn active">
+              <span class="orient-icon portrait"></span>
+              Portrait
+            </button>
+            <button id="btn-orient-landscape" type="button" class="seg-btn">
+              <span class="orient-icon landscape"></span>
+              Landscape
+            </button>
+          </div>
+        </section>
+
+        <hr class="section-divider" />
+
+        <!-- 2. MARGINS (mm) -->
+        <section class="control-section" aria-labelledby="sec-margins">
+          <div class="section-header">
+            <h2 id="sec-margins" class="section-title">Margins (mm)</h2>
+            <button id="btn-lock-lr" type="button" class="btn-pill active" aria-pressed="true" title="Lock Left and Right margins together">
+              <svg id="icon-lock-closed" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+                <rect x="3" y="11" width="18" height="11"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <svg id="icon-lock-open" class="hidden" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+                <rect x="3" y="11" width="18" height="11"></rect>
+                <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+              </svg>
+              <span>Lock L / R</span>
+            </button>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <div class="field-header">
+                <label for="input-margin-top" class="field-label">Top</label>
+                <div class="num-wrap">
+                  <input id="input-margin-top" class="num-input tabular-nums" type="number" min="0" max="100" step="0.5" value="15" />
+                  <span class="unit-label">mm</span>
+                </div>
+              </div>
+              <input id="range-margin-top" type="range" min="0" max="80" step="0.5" value="15" />
+            </div>
+
+            <div class="field">
+              <div class="field-header">
+                <label for="input-margin-bottom" class="field-label">Bottom</label>
+                <div class="num-wrap">
+                  <input id="input-margin-bottom" class="num-input tabular-nums" type="number" min="0" max="100" step="0.5" value="15" />
+                  <span class="unit-label">mm</span>
+                </div>
+              </div>
+              <input id="range-margin-bottom" type="range" min="0" max="80" step="0.5" value="15" />
+            </div>
+
+            <div class="field">
+              <div class="field-header">
+                <label for="input-margin-left" class="field-label">Left</label>
+                <div class="num-wrap">
+                  <input id="input-margin-left" class="num-input tabular-nums" type="number" min="0" max="100" step="0.5" value="15" />
+                  <span class="unit-label">mm</span>
+                </div>
+              </div>
+              <input id="range-margin-left" type="range" min="0" max="80" step="0.5" value="15" />
+            </div>
+
+            <div class="field">
+              <div class="field-header">
+                <label for="input-margin-right" class="field-label">Right</label>
+                <div class="num-wrap">
+                  <input id="input-margin-right" class="num-input tabular-nums" type="number" min="0" max="100" step="0.5" value="15" />
+                  <span class="unit-label">mm</span>
+                </div>
+              </div>
+              <input id="range-margin-right" type="range" min="0" max="80" step="0.5" value="15" />
+            </div>
+          </div>
+        </section>
+
+        <hr class="section-divider" />
+
+        <!-- 3. COLUMNS -->
+        <section class="control-section" aria-labelledby="sec-columns">
+          <div class="section-header">
+            <h2 id="sec-columns" class="section-title">Columns</h2>
+            <span id="col-width-inline" class="section-meta tabular-nums">180.0 mm / col</span>
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label for="input-columns" class="field-label">Number of Columns</label>
+              <div class="num-wrap">
+                <input id="input-columns" class="num-input tabular-nums" type="number" min="1" max="8" step="1" value="2" />
+                <span class="unit-label">cols</span>
+              </div>
+            </div>
+            <input id="range-columns" type="range" min="1" max="8" step="1" value="2" />
+            <div class="range-ticks tabular-nums">
+              <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+            </div>
+          </div>
+
+          <div id="gutter-field" class="field">
+            <div class="field-header">
+              <label for="input-col-gap" class="field-label">Gutter Spacing</label>
+              <div class="num-wrap">
+                <input id="input-col-gap" class="num-input tabular-nums" type="number" min="0" max="30" step="0.5" value="10" />
+                <span class="unit-label">mm</span>
+              </div>
+            </div>
+            <input id="range-col-gap" type="range" min="0" max="30" step="0.5" value="10" />
+          </div>
+        </section>
+
+        <hr class="section-divider" />
+
+        <!-- 4. DEDICATED COLUMN LINES SECTION -->
+        <section class="control-section" aria-labelledby="sec-col-lines">
+          <div class="section-header">
+            <h2 id="sec-col-lines" class="section-title">Column Lines</h2>
+            <label class="toggle-switch" title="Enable or disable vertical column lines">
+              <input id="toggle-col-lines" type="checkbox" checked />
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+
+          <div id="col-lines-panel" class="sub-panel">
+            <!-- Placement Mode -->
+            <div class="field">
+              <span class="field-label">Placement</span>
+              <div class="segmented segmented-3">
+                <button type="button" data-col-placement="gutter" class="seg-btn col-placement-btn active">Gutter Center</button>
+                <button type="button" data-col-placement="edges" class="seg-btn col-placement-btn">Col Edges</button>
+                <button type="button" data-col-placement="both" class="seg-btn col-placement-btn">Both</button>
+              </div>
+              <label class="check-row">
+                <input id="check-outer-borders" type="checkbox" />
+                <span>Outer Left / Right Borders</span>
+              </label>
+              <div id="col-lines-hint" class="inline-hint hidden">
+                With 1 column in Gutter Center mode, enable <strong>Outer Left / Right Borders</strong>, choose <strong>Col Edges</strong>, or add more columns to display vertical lines.
+              </div>
+            </div>
+
+            <!-- Vertical Span -->
+            <div class="field">
+              <span class="field-label">Vertical Span</span>
+              <div class="segmented segmented-3">
+                <button type="button" data-col-span="lines" class="seg-btn col-span-btn active">1st–Last Line</button>
+                <button type="button" data-col-span="printable" class="seg-btn col-span-btn">Printable</button>
+                <button type="button" data-col-span="full" class="seg-btn col-span-btn">Full Page</button>
+              </div>
+            </div>
+
+            <!-- Match Horizontal Style Toggle -->
+            <label class="toggle-row">
+              <div>
+                <span class="field-label">Match Horizontal Style</span>
+                <span class="field-sub">Sync thickness, style &amp; color</span>
+              </div>
+              <span class="toggle-switch">
+                <input id="toggle-col-match" type="checkbox" />
+                <span class="toggle-track"></span>
+              </span>
+            </label>
+
+            <!-- Independent Column Line Styling Controls -->
+            <div id="col-style-controls" style="display:flex; flex-direction:column; gap:12px;">
+              <!-- Thickness -->
+              <div class="field">
+                <div class="field-header">
+                  <label for="input-col-thickness" class="field-label">Column Line Thickness</label>
+                  <div class="num-wrap">
+                    <input id="input-col-thickness" class="num-input tabular-nums" type="number" min="0.1" max="2.0" step="0.05" value="0.3" />
+                    <span class="unit-label">mm</span>
+                  </div>
+                </div>
+                <input id="range-col-thickness" type="range" min="0.1" max="2.0" step="0.05" value="0.3" />
+              </div>
+
+              <!-- Style: Solid / Dashed / Dotted / Double -->
+              <div class="field">
+                <span class="field-label">Column Line Style</span>
+                <div class="segmented segmented-4">
+                  <button type="button" data-col-style="solid" class="seg-btn col-style-btn active">Solid</button>
+                  <button type="button" data-col-style="dashed" class="seg-btn col-style-btn">Dashed</button>
+                  <button type="button" data-col-style="dotted" class="seg-btn col-style-btn">Dotted</button>
+                  <button type="button" data-col-style="double" class="seg-btn col-style-btn">Double</button>
+                </div>
+              </div>
+
+              <!-- Color -->
+              <div class="field">
+                <div class="field-header">
+                  <span class="field-label">Column Line Color</span>
+                  <span id="col-color-hex" class="hex-readout">#94A3B8</span>
+                </div>
+                <div class="color-row">
+                  <div class="swatch-group">
+                    <button type="button" data-col-color="#cbd5e1" title="Light Gray" class="color-swatch col-swatch" style="background:#cbd5e1"></button>
+                    <button type="button" data-col-color="#94a3b8" title="Medium Gray" class="color-swatch col-swatch active" style="background:#94a3b8"></button>
+                    <button type="button" data-col-color="#475569" title="Slate" class="color-swatch col-swatch" style="background:#475569"></button>
+                    <button type="button" data-col-color="#0f172a" title="Black" class="color-swatch col-swatch" style="background:#0f172a"></button>
+                    <button type="button" data-col-color="#e11d48" title="Classic Margin Red" class="color-swatch col-swatch" style="background:#e11d48"></button>
+                    <button type="button" data-col-color="#60a5fa" title="Soft Blue" class="color-swatch col-swatch" style="background:#60a5fa"></button>
+                  </div>
+                  <label class="color-picker-wrap" title="Custom column line color">
+                    <input id="input-col-color" type="color" value="#94a3b8" />
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#444444" stroke-width="2" stroke-linecap="square">
+                      <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                    </svg>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="section-divider" />
+
+        <!-- 5. HORIZONTAL LINES -->
+        <section class="control-section" aria-labelledby="sec-lines">
+          <div class="section-header">
+            <h2 id="sec-lines" class="section-title">Horizontal Lines</h2>
+            <span id="line-calc-badge" class="section-badge tabular-nums">9.21 mm spacing</span>
+          </div>
+
+          <!-- Mode Switch -->
+          <div class="segmented segmented-2">
+            <button id="btn-mode-count" type="button" class="seg-btn active">Fixed Line Count</button>
+            <button id="btn-mode-spacing" type="button" class="seg-btn">Fixed Spacing (mm)</button>
+          </div>
+
+          <!-- Fixed Line Count -->
+          <div id="control-line-count" class="field">
+            <div class="field-header">
+              <label for="input-line-count" class="field-label">Lines per Column</label>
+              <div class="num-wrap">
+                <input id="input-line-count" class="num-input tabular-nums" type="number" min="2" max="120" step="1" value="30" />
+                <span class="unit-label">lines</span>
+              </div>
+            </div>
+            <input id="range-line-count" type="range" min="5" max="80" step="1" value="30" />
+          </div>
+
+          <!-- Fixed Spacing -->
+          <div id="control-line-spacing" class="field hidden">
+            <div class="field-header">
+              <label for="input-line-spacing" class="field-label">Line Spacing</label>
+              <div class="num-wrap">
+                <input id="input-line-spacing" class="num-input tabular-nums" type="number" min="2" max="50" step="0.5" value="8" />
+                <span class="unit-label">mm</span>
+              </div>
+            </div>
+            <input id="range-line-spacing" type="range" min="3" max="30" step="0.5" value="8" />
+            <div class="preset-row">
+              <span class="preset-label">Presets:</span>
+              <button type="button" data-spacing-preset="6" class="preset-btn tabular-nums">6mm</button>
+              <button type="button" data-spacing-preset="7" class="preset-btn tabular-nums">7mm</button>
+              <button type="button" data-spacing-preset="8" class="preset-btn tabular-nums">8mm</button>
+              <button type="button" data-spacing-preset="10" class="preset-btn tabular-nums">10mm</button>
+            </div>
+          </div>
+
+          <!-- Thickness -->
+          <div class="field">
+            <div class="field-header">
+              <label for="input-thickness" class="field-label">Line Thickness</label>
+              <div class="num-wrap">
+                <input id="input-thickness" class="num-input tabular-nums" type="number" min="0.1" max="2.0" step="0.05" value="0.25" />
+                <span class="unit-label">mm</span>
+              </div>
+            </div>
+            <input id="range-thickness" type="range" min="0.1" max="2.0" step="0.05" value="0.25" />
+          </div>
+
+          <!-- Style -->
+          <div class="field">
+            <span class="field-label">Line Style</span>
+            <div class="segmented segmented-3">
+              <button type="button" data-line-style="solid" class="seg-btn h-style-btn active">Solid</button>
+              <button type="button" data-line-style="dashed" class="seg-btn h-style-btn">Dashed</button>
+              <button type="button" data-line-style="dotted" class="seg-btn h-style-btn">Dotted</button>
+            </div>
+          </div>
+
+          <!-- Color -->
+          <div class="field">
+            <div class="field-header">
+              <span class="field-label">Line Color</span>
+              <span id="color-hex-label" class="hex-readout">#94A3B8</span>
+            </div>
+            <div class="color-row">
+              <div class="swatch-group">
+                <button type="button" data-h-color="#cbd5e1" title="Light Gray" class="color-swatch h-swatch" style="background:#cbd5e1"></button>
+                <button type="button" data-h-color="#94a3b8" title="Medium Gray" class="color-swatch h-swatch active" style="background:#94a3b8"></button>
+                <button type="button" data-h-color="#475569" title="Slate" class="color-swatch h-swatch" style="background:#475569"></button>
+                <button type="button" data-h-color="#0f172a" title="Black" class="color-swatch h-swatch" style="background:#0f172a"></button>
+                <button type="button" data-h-color="#93c5fd" title="Notebook Blue" class="color-swatch h-swatch" style="background:#93c5fd"></button>
+                <button type="button" data-h-color="#3b82f6" title="Blueprint Blue" class="color-swatch h-swatch" style="background:#3b82f6"></button>
+              </div>
+              <label class="color-picker-wrap" title="Custom horizontal line color">
+                <input id="input-color" type="color" value="#94a3b8" />
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#444444" stroke-width="2" stroke-linecap="square">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                </svg>
+              </label>
+            </div>
+          </div>
+
+          <!-- Subtle Line Numbers -->
+          <label class="toggle-row" style="padding-top:4px;">
+            <div>
+              <span class="field-label">Subtle Line Numbers</span>
+              <span class="field-sub">Left edge of each column</span>
+            </div>
+            <span class="toggle-switch">
+              <input id="toggle-line-numbers" type="checkbox" />
+              <span class="toggle-track"></span>
+            </span>
+          </label>
+        </section>
+      </div>
+
+      <!-- Sticky Footer: Print & Export -->
+      <footer class="sidebar-footer">
+        <button id="btn-print" type="button" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Print 1:1 A4 Sheet
+        </button>
+
+        <div class="export-row">
+          <button id="btn-export-svg" type="button" class="btn-secondary">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+              <path d="M21 15v4H3v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Export SVG
+          </button>
+
+          <div class="png-split">
+            <button id="btn-export-png" type="button">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+                <rect x="3" y="3" width="18" height="18"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              PNG
+            </button>
+            <select id="select-dpi" aria-label="PNG Export DPI" class="tabular-nums">
+              <option value="150">150 DPI</option>
+              <option value="300" selected>300 DPI</option>
+              <option value="600">600 DPI</option>
+            </select>
+          </div>
+        </div>
+      </footer>
+    </aside>
+
+    <!-- ==================== RIGHT LIVE PREVIEW CANVAS ==================== -->
+    <main class="studio">
+      <!-- Floating Specs Bar & Non-Printing Guides Toggle -->
+      <div class="studio-topbar">
+        <div class="specs-bar tabular-nums">
+          <span class="spec-item"><span class="spec-key">Page</span><span id="spec-page" class="spec-val">210 × 297 mm</span></span>
+          <span class="spec-sep"></span>
+          <span class="spec-item"><span class="spec-key">Printable</span><span id="spec-printable" class="spec-val">180.0 × 267.0 mm</span></span>
+          <span class="spec-sep"></span>
+          <span class="spec-item"><span class="spec-key">Col Width</span><span id="spec-col-width" class="spec-val">85.0 mm</span></span>
+          <span class="spec-sep"></span>
+          <span class="spec-item"><span class="spec-key">Spacing</span><span id="spec-spacing" class="spec-val">9.21 mm</span></span>
+          <span class="spec-sep"></span>
+          <span class="spec-item"><span class="spec-key">Lines</span><span id="spec-lines" class="spec-val">30 / col</span></span>
+        </div>
+
+        <button id="btn-toggle-guides" type="button" class="btn-guides" aria-pressed="false" title="Toggle screen-only margin and column guides (never printed or exported)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+            <rect x="3" y="3" width="18" height="18" stroke-dasharray="3 3"></rect>
+          </svg>
+          <span>Guides</span>
+        </button>
+      </div>
+
+      <!-- Layout Validation Warning -->
+      <div id="layout-warning" class="warning-banner hidden">
+        Margins or gutter spacing exceed the available A4 page area. Reduce margins, gutter, or column count to display lines.
+      </div>
+
+      <!-- Centered A4 Vector Sheet Frame -->
+      <div class="sheet-stage">
+        <div id="sheet-frame" style="aspect-ratio: 210 / 297; height: min(100%, 760px);">
+          <svg
+            id="preview-svg"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 210 297"
+            role="img"
+            aria-label="A4 Horizontal Lined Paper Preview"
+          ></svg>
+        </div>
+      </div>
+
+      <div class="studio-footer">
+        True A4 vector scale · Print at <strong>100% / Actual Size</strong> with print margins set to <strong>None</strong>
+      </div>
+    </main>
+  </div>
+
+  <!-- Dedicated 1:1 Print Container (Visible only in @media print) -->
+  <div id="print-mount" aria-hidden="true"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script>
+    /**
+     * A4 Horizontal Lined Paper Generator
+     * Millimeter-accurate vector layout engine with dedicated Column Lines support.
+     * 100% offline, zero external dependencies.
+     */
+    (() => {
+      const A4_SHORT_MM = 210;
+      const A4_LONG_MM = 297;
+
+      // Default application state
+      const DEFAULTS = {
+        orientation: 'portrait',       // 'portrait' | 'landscape'
+        marginTop: 15,
+        marginBottom: 15,
+        marginLeft: 15,
+        marginRight: 15,
+        lockLeftRight: true,
+
+        columns: 2,
+        columnGap: 10,
+
+        // Dedicated Column Lines state
+        colLinesEnabled: true,
+        colLinePlacement: 'gutter',    // 'gutter' | 'edges' | 'both'
+        colLineOuterBorders: false,
+        colLineSpan: 'lines',          // 'lines' | 'printable' | 'full'
+        colLineMatchHorizontal: false,
+        colLineThickness: 0.3,
+        colLineStyle: 'solid',         // 'solid' | 'dashed' | 'dotted' | 'double'
+        colLineColor: '#94a3b8',
+
+        // Horizontal Lines state
+        lineMode: 'count',             // 'count' | 'spacing'
+        lineCount: 30,
+        lineSpacing: 8,
+        lineThickness: 0.25,
+        lineStyle: 'solid',            // 'solid' | 'dashed' | 'dotted'
+        lineColor: '#94a3b8',
+        showLineNumbers: false,
+
+        // Screen-only guides
+        showGuides: false,
+      };
+
+      let state = { ...DEFAULTS };
+
+      // Cached DOM references
+      const els = {
+        btnReset: document.getElementById('btn-reset'),
+        btnOrientPortrait: document.getElementById('btn-orient-portrait'),
+        btnOrientLandscape: document.getElementById('btn-orient-landscape'),
+        paperDimsLabel: document.getElementById('paper-dims-label'),
+
+        btnLockLR: document.getElementById('btn-lock-lr'),
+        iconLockClosed: document.getElementById('icon-lock-closed'),
+        iconLockOpen: document.getElementById('icon-lock-open'),
+
+        inputMarginTop: document.getElementById('input-margin-top'),
+        rangeMarginTop: document.getElementById('range-margin-top'),
+        inputMarginBottom: document.getElementById('input-margin-bottom'),
+        rangeMarginBottom: document.getElementById('range-margin-bottom'),
+        inputMarginLeft: document.getElementById('input-margin-left'),
+        rangeMarginLeft: document.getElementById('range-margin-left'),
+        inputMarginRight: document.getElementById('input-margin-right'),
+        rangeMarginRight: document.getElementById('range-margin-right'),
+
+        inputColumns: document.getElementById('input-columns'),
+        rangeColumns: document.getElementById('range-columns'),
+        colWidthInline: document.getElementById('col-width-inline'),
+        gutterField: document.getElementById('gutter-field'),
+        inputColGap: document.getElementById('input-col-gap'),
+        rangeColGap: document.getElementById('range-col-gap'),
+
+        // Column Lines controls
+        toggleColLines: document.getElementById('toggle-col-lines'),
+        colLinesPanel: document.getElementById('col-lines-panel'),
+        checkOuterBorders: document.getElementById('check-outer-borders'),
+        colLinesHint: document.getElementById('col-lines-hint'),
+        toggleColMatch: document.getElementById('toggle-col-match'),
+        colStyleControls: document.getElementById('col-style-controls'),
+        inputColThickness: document.getElementById('input-col-thickness'),
+        rangeColThickness: document.getElementById('range-col-thickness'),
+        inputColColor: document.getElementById('input-col-color'),
+        colColorHex: document.getElementById('col-color-hex'),
+
+        // Horizontal Lines controls
+        btnModeCount: document.getElementById('btn-mode-count'),
+        btnModeSpacing: document.getElementById('btn-mode-spacing'),
+        controlLineCount: document.getElementById('control-line-count'),
+        controlLineSpacing: document.getElementById('control-line-spacing'),
+        inputLineCount: document.getElementById('input-line-count'),
+        rangeLineCount: document.getElementById('range-line-count'),
+        inputLineSpacing: document.getElementById('input-line-spacing'),
+        rangeLineSpacing: document.getElementById('range-line-spacing'),
+        lineCalcBadge: document.getElementById('line-calc-badge'),
+        inputThickness: document.getElementById('input-thickness'),
+        rangeThickness: document.getElementById('range-thickness'),
+        inputColor: document.getElementById('input-color'),
+        colorHexLabel: document.getElementById('color-hex-label'),
+        toggleLineNumbers: document.getElementById('toggle-line-numbers'),
+
+        // Actions & Preview
+        btnPrint: document.getElementById('btn-print'),
+        btnExportSvg: document.getElementById('btn-export-svg'),
+        btnExportPng: document.getElementById('btn-export-png'),
+        selectDpi: document.getElementById('select-dpi'),
+        btnToggleGuides: document.getElementById('btn-toggle-guides'),
+
+        specPage: document.getElementById('spec-page'),
+        specPrintable: document.getElementById('spec-printable'),
+        specColWidth: document.getElementById('spec-col-width'),
+        specSpacing: document.getElementById('spec-spacing'),
+        specLines: document.getElementById('spec-lines'),
+        layoutWarning: document.getElementById('layout-warning'),
+
+        sheetFrame: document.getElementById('sheet-frame'),
+        previewSvg: document.getElementById('preview-svg'),
+        printMount: document.getElementById('print-mount'),
+        dynamicPageStyle: document.getElementById('dynamic-page-style'),
+        toastContainer: document.getElementById('toast-container'),
+      };
+
+      /**
+       * Show a non-blocking toast message.
+       */
+      function showToast(message, isError = false) {
+        const toast = document.createElement('div');
+        toast.className = `toast${isError ? ' error' : ''}`;
+        toast.textContent = message;
+        els.toastContainer.appendChild(toast);
+
+        requestAnimationFrame(() => toast.classList.add('show'));
+        setTimeout(() => {
+          toast.classList.remove('show');
+          setTimeout(() => toast.remove(), 220);
+        }, 2600);
+      }
+
+      /**
+       * Clamp numeric values cleanly.
+       */
+      function clamp(val, min, max) {
+        if (Number.isNaN(val)) return min;
+        return Math.min(Math.max(val, min), max);
+      }
+
+      /**
+       * Deduplicate sorted millimeter coordinates within a small epsilon.
+       */
+      function deduplicateCoords(coords, eps = 0.05) {
+        if (!coords.length) return [];
+        const sorted = [...coords].sort((a, b) => a - b);
+        const result = [sorted[0]];
+        for (let i = 1; i < sorted.length; i++) {
+          if (Math.abs(sorted[i] - result[result.length - 1]) > eps) {
+            result.push(sorted[i]);
+          }
+        }
+        return result;
+      }
+
+      /**
+       * Compute exact physical geometry in millimeters.
+       */
+      function computeGeometry() {
+        const isPortrait = state.orientation === 'portrait';
+        const pageW = isPortrait ? A4_SHORT_MM : A4_LONG_MM;
+        const pageH = isPortrait ? A4_LONG_MM : A4_SHORT_MM;
+
+        const printableW = pageW - state.marginLeft - state.marginRight;
+        const printableH = pageH - state.marginTop - state.marginBottom;
+
+        const totalGutterW = state.columns > 1 ? (state.columns - 1) * state.columnGap : 0;
+        const colW = (printableW - totalGutterW) / state.columns;
+
+        const isValid = printableW > 2 && printableH > 2 && colW > 2;
+
+        // Horizontal line Y-coordinates
+        const lineYs = [];
+        let actualSpacing = 0;
+        let actualCount = 0;
+
+        if (isValid) {
+          if (state.lineMode === 'count') {
+            actualCount = Math.max(1, Math.round(state.lineCount));
+            if (actualCount === 1) {
+              actualSpacing = printableH;
+              lineYs.push(state.marginTop + printableH / 2);
+            } else {
+              actualSpacing = printableH / (actualCount - 1);
+              for (let i = 0; i < actualCount; i++) {
+                lineYs.push(state.marginTop + i * actualSpacing);
+              }
+            }
+          } else {
+            actualSpacing = Math.max(1, state.lineSpacing);
+            const maxY = pageH - state.marginBottom + 0.001;
+            let y = state.marginTop;
+            while (y <= maxY) {
+              lineYs.push(y);
+              y += actualSpacing;
+            }
+            actualCount = lineYs.length;
+          }
+        }
+
+        // Column X-boxes
+        const columnBoxes = [];
+        if (isValid) {
+          for (let c = 0; c < state.columns; c++) {
+            const x1 = state.marginLeft + c * (colW + state.columnGap);
+            const x2 = x1 + colW;
+            columnBoxes.push({ x1, x2, index: c });
+          }
+        }
+
+        // Vertical Column Line X-coordinates
+        const rawColLineXs = [];
+        if (isValid && state.colLinesEnabled) {
+          const placement = state.colLinePlacement;
+
+          // Gutter center lines (between adjacent columns)
+          if ((placement === 'gutter' || placement === 'both') && state.columns > 1) {
+            for (let c = 0; c < state.columns - 1; c++) {
+              const gutterCenter =
+                state.marginLeft + (c + 1) * colW + c * state.columnGap + state.columnGap / 2;
+              rawColLineXs.push(gutterCenter);
+            }
+          }
+
+          // Column edge lines (left and right edge of every column)
+          if (placement === 'edges' || placement === 'both') {
+            for (const col of columnBoxes) {
+              rawColLineXs.push(col.x1);
+              rawColLineXs.push(col.x2);
+            }
+          }
+
+          // Independent Outer Left / Right Borders
+          if (state.colLineOuterBorders) {
+            rawColLineXs.push(state.marginLeft);
+            rawColLineXs.push(pageW - state.marginRight);
+          }
+        }
+
+        const colLineXs = deduplicateCoords(rawColLineXs);
+
+        // Vertical Column Line Span (y1 -> y2)
+        let colLineY1 = state.marginTop;
+        let colLineY2 = pageH - state.marginBottom;
+        if (state.colLineSpan === 'full') {
+          colLineY1 = 0;
+          colLineY2 = pageH;
+        } else if (state.colLineSpan === 'lines' && lineYs.length >= 2) {
+          colLineY1 = lineYs[0];
+          colLineY2 = lineYs[lineYs.length - 1];
+        } else {
+          colLineY1 = state.marginTop;
+          colLineY2 = pageH - state.marginBottom;
+        }
+
+        return {
+          pageW,
+          pageH,
+          printableW,
+          printableH,
+          colW,
+          isValid,
+          lineYs,
+          actualSpacing,
+          actualCount,
+          columnBoxes,
+          colLineXs,
+          colLineY1,
+          colLineY2,
+        };
+      }
+
+      /**
+       * Generate SVG stroke-dasharray / stroke-linecap attributes in physical millimeters.
+       */
+      function getStrokeStyleAttrs(thickness, style) {
+        if (style === 'dashed') {
+          const dash = Math.max(1.8, thickness * 5.5);
+          const gap = Math.max(1.2, thickness * 3.8);
+          return `stroke-dasharray="${dash.toFixed(2)} ${gap.toFixed(2)}" stroke-linecap="butt"`;
+        }
+        if (style === 'dotted') {
+          const gap = Math.max(1.1, thickness * 4.2);
+          return `stroke-dasharray="0.01 ${gap.toFixed(2)}" stroke-linecap="round"`;
+        }
+        return 'stroke-linecap="butt"';
+      }
+
+      /**
+       * Build the complete SVG inner markup for the A4 sheet.
+       * @param {Object} geo - Computed millimeter geometry
+       * @param {boolean} includeGuides - Include screen-only margin/column guides
+       */
+      function buildSvgInnerMarkup(geo, includeGuides = false) {
+        const parts = [];
+
+        // Crisp white paper background
+        parts.push(`<rect x="0" y="0" width="${geo.pageW}" height="${geo.pageH}" fill="#ffffff" />`);
+
+        if (geo.isValid) {
+          const hStrokeAttrs = getStrokeStyleAttrs(state.lineThickness, state.lineStyle);
+
+          // Optional subtle line numbers sizing
+          const showNums = state.showLineNumbers && geo.actualCount > 0;
+          const fontSize = showNums ? Math.min(3.0, Math.max(1.5, geo.actualSpacing * 0.42)) : 0;
+          // Add slight breathing room on left when column edges are drawn
+          const hasLeftEdge =
+            state.colLinesEnabled &&
+            (state.colLinePlacement === 'edges' || state.colLinePlacement === 'both' || state.colLineOuterBorders);
+          const extraLeftPad = hasLeftEdge ? 1.0 : 0;
+          const numPad = showNums
+            ? Math.min(geo.colW * 0.22, fontSize * 2.2 + 1.2 + extraLeftPad)
+            : 0;
+
+          // 1. Horizontal Lines Group
+          parts.push(
+            `<g stroke="${state.lineColor}" stroke-width="${state.lineThickness}" ${hStrokeAttrs} shape-rendering="geometricPrecision">`
+          );
+          for (const col of geo.columnBoxes) {
+            const lineX1 = (col.x1 + numPad).toFixed(3);
+            const lineX2 = col.x2.toFixed(3);
+            for (let i = 0; i < geo.lineYs.length; i++) {
+              const y = geo.lineYs[i].toFixed(3);
+              parts.push(`<line x1="${lineX1}" y1="${y}" x2="${lineX2}" y2="${y}" />`);
+            }
+          }
+          parts.push(`</g>`);
+
+          // 2. Subtle Line Numbers Group
+          if (showNums) {
+            parts.push(
+              `<g fill="${state.lineColor}" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="${fontSize.toFixed(2)}" font-weight="500" opacity="0.88">`
+            );
+            for (const col of geo.columnBoxes) {
+              const numX = (col.x1 + numPad - 1.0).toFixed(3);
+              for (let i = 0; i < geo.lineYs.length; i++) {
+                const y = geo.lineYs[i].toFixed(3);
+                parts.push(
+                  `<text x="${numX}" y="${y}" text-anchor="end" dominant-baseline="auto">${i + 1}</text>`
+                );
+              }
+            }
+            parts.push(`</g>`);
+          }
+
+          // 3. Vertical Column Lines Group
+          if (state.colLinesEnabled && geo.colLineXs.length > 0) {
+            const cThick = state.colLineMatchHorizontal ? state.lineThickness : state.colLineThickness;
+            const cStyle = state.colLineMatchHorizontal ? state.lineStyle : state.colLineStyle;
+            const cColor = state.colLineMatchHorizontal ? state.lineColor : state.colLineColor;
+
+            const y1 = geo.colLineY1.toFixed(3);
+            const y2 = geo.colLineY2.toFixed(3);
+
+            if (cStyle === 'double') {
+              // Two parallel fine vertical lines centered on each x-position
+              const singleStroke = Math.max(0.1, cThick * 0.75);
+              const halfGap = Math.max(0.42, cThick * 1.35);
+              parts.push(
+                `<g stroke="${cColor}" stroke-width="${singleStroke.toFixed(3)}" stroke-linecap="butt" shape-rendering="geometricPrecision">`
+              );
+              for (const x of geo.colLineXs) {
+                const xl = (x - halfGap).toFixed(3);
+                const xr = (x + halfGap).toFixed(3);
+                parts.push(`<line x1="${xl}" y1="${y1}" x2="${xl}" y2="${y2}" />`);
+                parts.push(`<line x1="${xr}" y1="${y1}" x2="${xr}" y2="${y2}" />`);
+              }
+              parts.push(`</g>`);
+            } else {
+              const vStrokeAttrs = getStrokeStyleAttrs(cThick, cStyle);
+              parts.push(
+                `<g stroke="${cColor}" stroke-width="${cThick}" ${vStrokeAttrs} shape-rendering="geometricPrecision">`
+              );
+              for (const x of geo.colLineXs) {
+                const xf = x.toFixed(3);
+                parts.push(`<line x1="${xf}" y1="${y1}" x2="${xf}" y2="${y2}" />`);
+              }
+              parts.push(`</g>`);
+            }
+          }
+        }
+
+        // 4. Screen-Only Non-Printing Guides Overlay
+        if (includeGuides && geo.isValid) {
+          parts.push(
+            `<g stroke="#111111" stroke-width="0.25" stroke-dasharray="1.8 1.4" fill="none" opacity="0.45">`
+          );
+          parts.push(
+            `<rect x="${state.marginLeft}" y="${state.marginTop}" width="${geo.printableW.toFixed(3)}" height="${geo.printableH.toFixed(3)}" />`
+          );
+          if (state.columns > 1) {
+            for (const col of geo.columnBoxes) {
+              parts.push(
+                `<rect x="${col.x1.toFixed(3)}" y="${state.marginTop}" width="${geo.colW.toFixed(3)}" height="${geo.printableH.toFixed(3)}" stroke="#666666" stroke-width="0.2" />`
+              );
+            }
+          }
+          parts.push(`</g>`);
+        }
+
+        return parts.join('\n  ');
+      }
+
+      /**
+       * Build standalone SVG XML string with explicit physical or pixel dimensions.
+       */
+      function buildStandaloneSvg(geo, widthAttr, heightAttr) {
+        const inner = buildSvgInnerMarkup(geo, false);
+        return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${widthAttr}" height="${heightAttr}" viewBox="0 0 ${geo.pageW} ${geo.pageH}">
+  ${inner}
+</svg>`;
+      }
+
+      /**
+       * Render live preview, update live specs bar, and update @page print size.
+       */
+      function render() {
+        const geo = computeGeometry();
+
+        // Update @page size dynamically for exact 1:1 Portrait or Landscape print
+        els.dynamicPageStyle.textContent = `@page { size: ${geo.pageW}mm ${geo.pageH}mm; margin: 0; }`;
+
+        // Responsive A4 frame aspect ratio
+        els.sheetFrame.style.aspectRatio = `${geo.pageW} / ${geo.pageH}`;
+        if (state.orientation === 'landscape') {
+          els.sheetFrame.style.width = 'min(100%, 840px)';
+          els.sheetFrame.style.height = 'auto';
+        } else {
+          els.sheetFrame.style.width = 'auto';
+          els.sheetFrame.style.height = 'min(100%, 760px)';
+        }
+
+        // Update Preview SVG
+        els.previewSvg.setAttribute('viewBox', `0 0 ${geo.pageW} ${geo.pageH}`);
+        els.previewSvg.innerHTML = buildSvgInnerMarkup(geo, state.showGuides);
+
+        // Toggle validation warning
+        els.layoutWarning.classList.toggle('hidden', geo.isValid);
+
+        // Update Live Specs Bar
+        els.paperDimsLabel.textContent = `A4 · ${geo.pageW} × ${geo.pageH} mm`;
+        els.specPage.textContent = `${geo.pageW} × ${geo.pageH} mm`;
+
+        if (geo.isValid) {
+          els.specPrintable.textContent = `${geo.printableW.toFixed(1)} × ${geo.printableH.toFixed(1)} mm`;
+          els.specColWidth.textContent = `${geo.colW.toFixed(1)} mm`;
+          els.colWidthInline.textContent = `${geo.colW.toFixed(1)} mm / col`;
+          els.specSpacing.textContent = `${geo.actualSpacing.toFixed(2)} mm`;
+          els.specLines.textContent = `${geo.actualCount} / col`;
+          els.lineCalcBadge.textContent =
+            state.lineMode === 'count'
+              ? `${geo.actualSpacing.toFixed(2)} mm spacing`
+              : `${geo.actualCount} lines / col`;
+        } else {
+          els.specPrintable.textContent = 'Invalid area';
+          els.specColWidth.textContent = '—';
+          els.colWidthInline.textContent = 'Invalid';
+          els.specSpacing.textContent = '—';
+          els.specLines.textContent = '0';
+          els.lineCalcBadge.textContent = 'Out of bounds';
+        }
+
+        // Gutter slider enabled only when columns > 1
+        const multiCol = state.columns > 1;
+        els.gutterField.style.opacity = multiCol ? '1' : '0.45';
+        els.inputColGap.disabled = !multiCol;
+        els.rangeColGap.disabled = !multiCol;
+
+        // Show helpful hint if Column Lines enabled, 1 column, Gutter Center mode, no outer borders
+        const showColHint =
+          state.colLinesEnabled &&
+          state.columns === 1 &&
+          state.colLinePlacement === 'gutter' &&
+          !state.colLineOuterBorders;
+        els.colLinesHint.classList.toggle('hidden', !showColHint);
+      }
+
+      /**
+       * Sync all form inputs, switches, and segmented buttons from state.
+       */
+      function syncControlsFromState() {
+        // Orientation
+        const isPortrait = state.orientation === 'portrait';
+        els.btnOrientPortrait.classList.toggle('active', isPortrait);
+        els.btnOrientLandscape.classList.toggle('active', !isPortrait);
+
+        // Lock L / R
+        els.btnLockLR.classList.toggle('active', state.lockLeftRight);
+        els.btnLockLR.setAttribute('aria-pressed', String(state.lockLeftRight));
+        els.iconLockClosed.classList.toggle('hidden', !state.lockLeftRight);
+        els.iconLockOpen.classList.toggle('hidden', state.lockLeftRight);
+
+        // Margins
+        els.inputMarginTop.value = state.marginTop;
+        els.rangeMarginTop.value = clamp(state.marginTop, 0, 80);
+        els.inputMarginBottom.value = state.marginBottom;
+        els.rangeMarginBottom.value = clamp(state.marginBottom, 0, 80);
+        els.inputMarginLeft.value = state.marginLeft;
+        els.rangeMarginLeft.value = clamp(state.marginLeft, 0, 80);
+        els.inputMarginRight.value = state.marginRight;
+        els.rangeMarginRight.value = clamp(state.marginRight, 0, 80);
+
+        // Columns
+        els.inputColumns.value = state.columns;
+        els.rangeColumns.value = state.columns;
+        els.inputColGap.value = state.columnGap;
+        els.rangeColGap.value = clamp(state.columnGap, 0, 30);
+
+        // Column Lines
+        els.toggleColLines.checked = state.colLinesEnabled;
+        els.colLinesPanel.classList.toggle('disabled-panel', !state.colLinesEnabled);
+        els.checkOuterBorders.checked = state.colLineOuterBorders;
+        els.toggleColMatch.checked = state.colLineMatchHorizontal;
+        els.colStyleControls.classList.toggle('hidden', state.colLineMatchHorizontal);
+
+        document.querySelectorAll('.col-placement-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.colPlacement === state.colLinePlacement);
+        });
+        document.querySelectorAll('.col-span-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.colSpan === state.colLineSpan);
+        });
+        document.querySelectorAll('.col-style-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.colStyle === state.colLineStyle);
+        });
+
+        els.inputColThickness.value = state.colLineThickness;
+        els.rangeColThickness.value = state.colLineThickness;
+        els.inputColColor.value = state.colLineColor;
+        els.colColorHex.textContent = state.colLineColor.toUpperCase();
+        document.querySelectorAll('.col-swatch').forEach((sw) => {
+          sw.classList.toggle(
+            'active',
+            sw.dataset.colColor.toLowerCase() === state.colLineColor.toLowerCase()
+          );
+        });
+
+        // Horizontal Lines
+        const isCountMode = state.lineMode === 'count';
+        els.btnModeCount.classList.toggle('active', isCountMode);
+        els.btnModeSpacing.classList.toggle('active', !isCountMode);
+        els.controlLineCount.classList.toggle('hidden', !isCountMode);
+        els.controlLineSpacing.classList.toggle('hidden', isCountMode);
+
+        els.inputLineCount.value = state.lineCount;
+        els.rangeLineCount.value = clamp(state.lineCount, 5, 80);
+        els.inputLineSpacing.value = state.lineSpacing;
+        els.rangeLineSpacing.value = clamp(state.lineSpacing, 3, 30);
+        els.inputThickness.value = state.lineThickness;
+        els.rangeThickness.value = state.lineThickness;
+
+        document.querySelectorAll('.h-style-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.lineStyle === state.lineStyle);
+        });
+
+        els.inputColor.value = state.lineColor;
+        els.colorHexLabel.textContent = state.lineColor.toUpperCase();
+        document.querySelectorAll('.h-swatch').forEach((sw) => {
+          sw.classList.toggle(
+            'active',
+            sw.dataset.hColor.toLowerCase() === state.lineColor.toLowerCase()
+          );
+        });
+
+        els.toggleLineNumbers.checked = state.showLineNumbers;
+
+        // Guides
+        els.btnToggleGuides.classList.toggle('active', state.showGuides);
+        els.btnToggleGuides.setAttribute('aria-pressed', String(state.showGuides));
+      }
+
+      /**
+       * Pair a numeric input and range slider.
+       */
+      function bindNumberRange(inputEl, rangeEl, min, max, onUpdate) {
+        inputEl.addEventListener('input', () => {
+          const val = parseFloat(inputEl.value);
+          if (!Number.isNaN(val)) {
+            const clamped = clamp(val, min, max);
+            rangeEl.value = clamp(clamped, parseFloat(rangeEl.min), parseFloat(rangeEl.max));
+            onUpdate(clamped);
+          }
+        });
+        inputEl.addEventListener('blur', () => {
+          const val = clamp(parseFloat(inputEl.value), min, max);
+          inputEl.value = val;
+          rangeEl.value = clamp(val, parseFloat(rangeEl.min), parseFloat(rangeEl.max));
+          onUpdate(val);
+        });
+        rangeEl.addEventListener('input', () => {
+          const val = parseFloat(rangeEl.value);
+          inputEl.value = val;
+          onUpdate(val);
+        });
+      }
+
+      /**
+       * Print 1:1 physical A4 sheet.
+       */
+      function handlePrint() {
+        try {
+          const geo = computeGeometry();
+          if (!geo.isValid) {
+            showToast('Cannot print: adjust margins or columns first.', true);
+            return;
+          }
+          els.printMount.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${geo.pageW}mm" height="${geo.pageH}mm" viewBox="0 0 ${geo.pageW} ${geo.pageH}">${buildSvgInnerMarkup(geo, false)}</svg>`;
+          window.print();
+        } catch (err) {
+          console.error('Print error:', err);
+          showToast('Unable to open print dialog.', true);
+        }
+      }
+
+      /**
+       * Export standalone physical-millimeter SVG.
+       */
+      function handleExportSvg() {
+        try {
+          const geo = computeGeometry();
+          if (!geo.isValid) {
+            showToast('Cannot export: adjust margins or columns first.', true);
+            return;
+          }
+          const svgString = buildStandaloneSvg(geo, `${geo.pageW}mm`, `${geo.pageH}mm`);
+          const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = `a4-lined-${state.orientation}-${state.columns}col-${geo.actualCount}lines.svg`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+          showToast('SVG exported with exact A4 millimeter dimensions');
+        } catch (err) {
+          console.error('SVG export error:', err);
+          showToast('Failed to export SVG.', true);
+        }
+      }
+
+      /**
+       * Export high-resolution PNG via offscreen canvas at 150, 300, or 600 DPI.
+       */
+      function handleExportPng() {
+        try {
+          const geo = computeGeometry();
+          if (!geo.isValid) {
+            showToast('Cannot export: adjust margins or columns first.', true);
+            return;
+          }
+
+          const dpi = parseInt(els.selectDpi.value, 10) || 300;
+          const pxWidth = Math.round((geo.pageW / 25.4) * dpi);
+          const pxHeight = Math.round((geo.pageH / 25.4) * dpi);
+
+          const svgString = buildStandaloneSvg(geo, `${pxWidth}px`, `${pxHeight}px`);
+          const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+          const url = URL.createObjectURL(svgBlob);
+
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const canvas = document.createElement('canvas');
+              canvas.width = pxWidth;
+              canvas.height = pxHeight;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, pxWidth, pxHeight);
+              ctx.drawImage(img, 0, 0, pxWidth, pxHeight);
+
+              canvas.toBlob((pngBlob) => {
+                URL.revokeObjectURL(url);
+                if (!pngBlob) {
+                  showToast('PNG generation failed.', true);
+                  return;
+                }
+                const pngUrl = URL.createObjectURL(pngBlob);
+                const link = document.createElement('a');
+                link.href = pngUrl;
+                link.download = `a4-lined-${state.orientation}-${dpi}dpi.png`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(pngUrl), 1000);
+
+                showToast(`PNG exported (${pxWidth} × ${pxHeight} px @ ${dpi} DPI)`);
+              }, 'image/png');
+            } catch (canvasErr) {
+              URL.revokeObjectURL(url);
+              console.error('Canvas render error:', canvasErr);
+              showToast('Failed to render PNG canvas.', true);
+            }
+          };
+
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            showToast('Failed to rasterize SVG for PNG export.', true);
+          };
+
+          img.src = url;
+        } catch (err) {
+          console.error('PNG export error:', err);
+          showToast('Failed to export PNG.', true);
+        }
+      }
+
+      /**
+       * Bind all UI event listeners.
+       */
+      function bindEvents() {
+        // Orientation
+        els.btnOrientPortrait.addEventListener('click', () => {
+          state.orientation = 'portrait';
+          syncControlsFromState();
+          render();
+        });
+        els.btnOrientLandscape.addEventListener('click', () => {
+          state.orientation = 'landscape';
+          syncControlsFromState();
+          render();
+        });
+
+        // Lock L / R
+        els.btnLockLR.addEventListener('click', () => {
+          state.lockLeftRight = !state.lockLeftRight;
+          if (state.lockLeftRight) {
+            state.marginRight = state.marginLeft;
+          }
+          syncControlsFromState();
+          render();
+        });
+
+        // Margins
+        bindNumberRange(els.inputMarginTop, els.rangeMarginTop, 0, 100, (v) => {
+          state.marginTop = v;
+          render();
+        });
+        bindNumberRange(els.inputMarginBottom, els.rangeMarginBottom, 0, 100, (v) => {
+          state.marginBottom = v;
+          render();
+        });
+        bindNumberRange(els.inputMarginLeft, els.rangeMarginLeft, 0, 100, (v) => {
+          state.marginLeft = v;
+          if (state.lockLeftRight) {
+            state.marginRight = v;
+            els.inputMarginRight.value = v;
+            els.rangeMarginRight.value = clamp(v, 0, 80);
+          }
+          render();
+        });
+        bindNumberRange(els.inputMarginRight, els.rangeMarginRight, 0, 100, (v) => {
+          state.marginRight = v;
+          if (state.lockLeftRight) {
+            state.marginLeft = v;
+            els.inputMarginLeft.value = v;
+            els.rangeMarginLeft.value = clamp(v, 0, 80);
+          }
+          render();
+        });
+
+        // Columns & Gutter
+        bindNumberRange(els.inputColumns, els.rangeColumns, 1, 8, (v) => {
+          state.columns = Math.round(v);
+          render();
+        });
+        bindNumberRange(els.inputColGap, els.rangeColGap, 0, 30, (v) => {
+          state.columnGap = v;
+          render();
+        });
+
+        // Dedicated Column Lines Controls
+        els.toggleColLines.addEventListener('change', (e) => {
+          state.colLinesEnabled = e.target.checked;
+          syncControlsFromState();
+          render();
+        });
+
+        document.querySelectorAll('.col-placement-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.colLinePlacement = btn.dataset.colPlacement;
+            syncControlsFromState();
+            render();
+          });
+        });
+
+        els.checkOuterBorders.addEventListener('change', (e) => {
+          state.colLineOuterBorders = e.target.checked;
+          render();
+        });
+
+        document.querySelectorAll('.col-span-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.colLineSpan = btn.dataset.colSpan;
+            syncControlsFromState();
+            render();
+          });
+        });
+
+        els.toggleColMatch.addEventListener('change', (e) => {
+          state.colLineMatchHorizontal = e.target.checked;
+          syncControlsFromState();
+          render();
+        });
+
+        bindNumberRange(els.inputColThickness, els.rangeColThickness, 0.1, 2.0, (v) => {
+          state.colLineThickness = v;
+          render();
+        });
+
+        document.querySelectorAll('.col-style-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.colLineStyle = btn.dataset.colStyle;
+            syncControlsFromState();
+            render();
+          });
+        });
+
+        document.querySelectorAll('.col-swatch').forEach((sw) => {
+          sw.addEventListener('click', () => {
+            state.colLineColor = sw.dataset.colColor;
+            syncControlsFromState();
+            render();
+          });
+        });
+
+        els.inputColColor.addEventListener('input', (e) => {
+          state.colLineColor = e.target.value;
+          syncControlsFromState();
+          render();
+        });
+
+        // Horizontal Lines Controls
+        els.btnModeCount.addEventListener('click', () => {
+          state.lineMode = 'count';
+          syncControlsFromState();
+          render();
+        });
+        els.btnModeSpacing.addEventListener('click', () => {
+          state.lineMode = 'spacing';
+          syncControlsFromState();
+          render();
+        });
+
+        bindNumberRange(els.inputLineCount, els.rangeLineCount, 2, 120, (v) => {
+          state.lineCount = Math.round(v);
+          render();
+        });
+        bindNumberRange(els.inputLineSpacing, els.rangeLineSpacing, 2, 50, (v) => {
+          state.lineSpacing = v;
+          render();
+        });
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.lineSpacing = parseFloat(btn.dataset.spacingPreset);
+            syncControlsFromState();
+            render();
+          });
+        });
+
+        bindNumberRange(els.inputThickness, els.rangeThickness, 0.1, 2.0, (v) => {
+          state.lineThickness = v;
+          render();
+        });
+
+        document.querySelectorAll('.h-style-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.lineStyle = btn.dataset.lineStyle;
+            syncControlsFromState();
+            render();
+          });
+        });
+
+        document.querySelectorAll('.h-swatch').forEach((sw) => {
+          sw.addEventListener('click', () => {
+            state.lineColor = sw.dataset.hColor;
+            syncControlsFromState();
+            render();
+          });
+        });
+
+        els.inputColor.addEventListener('input', (e) => {
+          state.lineColor = e.target.value;
+          syncControlsFromState();
+          render();
+        });
+
+        els.toggleLineNumbers.addEventListener('change', (e) => {
+          state.showLineNumbers = e.target.checked;
+          render();
+        });
+
+        // Guides & Reset
+        els.btnToggleGuides.addEventListener('click', () => {
+          state.showGuides = !state.showGuides;
+          syncControlsFromState();
+          render();
+        });
+
+        els.btnReset.addEventListener('click', () => {
+          state = { ...DEFAULTS };
+          syncControlsFromState();
+          render();
+          showToast('Reset to default A4 settings');
+        });
+
+        // Print & Export
+        els.btnPrint.addEventListener('click', handlePrint);
+        els.btnExportSvg.addEventListener('click', handleExportSvg);
+        els.btnExportPng.addEventListener('click', handleExportPng);
+      }
+
+      // Initialize application
+      bindEvents();
+      syncControlsFromState();
+      render();
+    })();
+  </script>
+</body>
+</html>
